@@ -15,7 +15,7 @@ final class BindingResolutionException extends Exception
      */
     public static function invalidAbstract(string $abstract): self
     {
-        return new self("Invalid abstract: $abstract");
+        return new self("Invalid abstract '{$abstract}' provided.");
     }
 
     /**

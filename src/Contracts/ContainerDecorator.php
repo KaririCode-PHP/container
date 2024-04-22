@@ -2,8 +2,6 @@
 
 namespace KaririCode\Container\Contracts;
 
-use KaririCode\Container\Contracts\Decorator;
-
 interface ContainerDecorator
 {
     /**

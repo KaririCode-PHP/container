@@ -4,7 +4,7 @@ namespace KaririCode\Container;
 
 use KaririCode\Container\Contracts\ContainerDecorator;
 use KaririCode\Container\Contracts\Decorator;
-use KaririCode\Container\Exceptions\BindingResolutionException;
+use KaririCode\Container\Exceptions\DecoratorResolutionException;
 
 class DecoratorManager implements ContainerDecorator
 {
@@ -38,7 +38,7 @@ class DecoratorManager implements ContainerDecorator
             }
 
             if (!$decorator instanceof Decorator) {
-                throw BindingResolutionException::invalidAbstract($abstract);
+                throw DecoratorResolutionException::invalidDecorator($decorator, $abstract);
             }
 
             $object = $decorator->decorate($object);

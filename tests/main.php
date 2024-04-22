@@ -1,6 +1,6 @@
 <?php
 
-use KaririCode\Container\ContainerFactory;
+use KaririCode\Container\Container;
 
 require __DIR__ . "/../vendor/autoload.php";
 
@@ -37,7 +37,7 @@ class ServiceC
 }
 
 // Criação do ContainerManager
-$container = ContainerFactory::create();
+$container = Container::create();
 
 // Registrando bindings no container
 $container->bind(ServiceA::class);

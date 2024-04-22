@@ -1,6 +1,6 @@
 <?php
 
-use KaririCode\Container\ContainerFactory;
+use KaririCode\Container\Container;
 
 require __DIR__ . "/../vendor/autoload.php";
 
@@ -32,7 +32,7 @@ class ServiceE
 }
 
 // Criação do ContainerManager
-$container = ContainerFactory::create();
+$container = Container::create();
 
 // Registrando um Singleton
 $container->singleton(Config::class);

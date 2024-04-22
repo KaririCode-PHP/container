@@ -4,7 +4,7 @@ namespace KaririCode\Container;
 
 use KaririCode\Container\Resolvers\DependencyResolver;
 
-class ContainerFactory
+class Container
 {
     public static function create(): ContainerManager
     {

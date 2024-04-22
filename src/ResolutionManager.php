@@ -19,6 +19,9 @@ class ResolutionManager implements ContainerResolution
 {
     protected array $extendedBindings = [];
 
+    /**
+     * @param ContainerInstance|InstanceManager $instanceManager
+     */
     public function __construct(
         private ContainerInstance $instanceManager,
         private ContainerExtension $extensionManager,

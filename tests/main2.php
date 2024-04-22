@@ -1,6 +1,6 @@
 <?php
 
-use KaririCode\Container\ContainerFactory;
+use KaririCode\Container\Container;
 use KaririCode\Container\Contracts\Decorator;
 
 require __DIR__ . "/../vendor/autoload.php";
@@ -25,7 +25,7 @@ class LoggingDecorator extends Decorator
     }
 }
 
-$container = ContainerFactory::create();
+$container = Container::create();
 // Registrando o Decorator para ServiceD
 $container->decorate(ServiceD::class, LoggingDecorator::class);
 
