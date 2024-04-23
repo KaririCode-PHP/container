@@ -3,28 +3,20 @@
 namespace KaririCode\Container\Exceptions;
 
 use Exception;
+use KaririCode\Container\Contracts\Decorator;
 
 final class DecoratorResolutionException extends Exception
 {
     /**
-     * Create a new exception instance when a class is not found.
+     * Create a new DecoratorResolutionException for an invalid decorator.
      *
-     * @param string $className
+     * @param DecoratorInterface|string $decorator The invalid decorator instance or class name.
+     * @param string $abstract The abstract type for which the decorator was registered.
      * @return static
      */
-    public static function classNotFound(string $className): self
+    public static function invalidDecorator(Decorator|string $decorator, string $abstract): self
     {
-        return new static("Class [{$className}] not found.");
-    }
-
-    /**
-     * Create a new exception instance when a value is not a decorator.
-     *
-     * @param string $decorator
-     * @return static
-     */
-    public static function notADecorator(string $decorator): self
-    {
-        return new static("Value [{$decorator}] is not a decorator.");
+        $decoratorClass = is_object($decorator) ? get_class($decorator) : $decorator;
+        return new self("Invalid decorator [$decoratorClass] for type [$abstract]");
     }
 }

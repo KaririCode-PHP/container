@@ -1,15 +1,20 @@
 <?php
 
-namespace KaririCode\Container;
+namespace KaririCode\Container\Resolution\Extensions;
 
-use KaririCode\Container\Contracts\ContainerExtension;
+use KaririCode\Container\Contracts\Extension;
 
-final class ExtensionManager implements ContainerExtension
+final class ExtensionManager implements Extension
 {
+    /** @var array<string, array<callable>> */
     private array $extendedBindings = [];
 
     public function extend(string $abstract, callable $closure): void
     {
+        if (!isset($this->extendedBindings[$abstract])) {
+            $this->extendedBindings[$abstract] = [];
+        }
+
         $this->extendedBindings[$abstract][] = $closure;
     }
 
@@ -20,6 +25,7 @@ final class ExtensionManager implements ContainerExtension
                 $instance = $extender($instance);
             }
         }
+
         return $instance;
     }
 }

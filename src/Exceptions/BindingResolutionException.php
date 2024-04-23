@@ -83,7 +83,7 @@ final class BindingResolutionException extends Exception
      * @param string $class The name of the parameter that caused the issue.
      * @return static
      */
-    public static function classDosNotExists(string $class): self
+    public static function classDoesNotExists(string $class): self
     {
         return new self("Class [$class] does not exists");
     }

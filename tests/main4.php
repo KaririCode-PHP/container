@@ -1,6 +1,7 @@
 <?php
 
 use KaririCode\Container\Container;
+use KaririCode\Container\ContainerBuilder;
 
 require __DIR__ . "/../vendor/autoload.php";
 
@@ -39,37 +40,35 @@ class ServiceC
 
 try {
     // Criação do ContainerManager
-    $container = Container::create();
+    $container = ContainerBuilder::create();
 
     // Registrando bindings no container
     $container->bind(InterfaceA::class, ServiceA::class);
-    // $container->bind(ServiceB::class, function () use ($container) {
-    //     return new ServiceB($container->make(ServiceA::class));
-    // });
-    // $container->bind(ServiceC::class);
+    $container->bind(ServiceB::class, function () use ($container) {
+        return new ServiceB($container->make(ServiceA::class));
+    });
+    $container->bind(ServiceC::class);
 
     // // Registrando um singleton
     $container->singleton(ServiceC::class);
+    $container->singleton(ServiceC::class);
 
-    // $container->singleton(ServiceC::class);
-
-
-    // // Criando instâncias e chamando métodos
+    // Criando instâncias e chamando métodos
     $serviceA = $container->make(ServiceA::class);
     $serviceB = $container->make(ServiceB::class);
     $serviceC = $container->make(ServiceC::class);
 
-    // // Executando métodos para demonstrar uso do container
-    $serviceA->execute(); // Output: "ServiceA is executing."
-    $serviceB->run(); // Output: "ServiceB is running." e "ServiceA is executing."
-    $serviceC->run(); // Output: "ServiceC is running."
+    // Executando métodos para demonstrar uso do container
+    $serviceA->execute();
+    $serviceB->run();
+    $serviceC->run();
 
-    // // Demonstrando aliases
-    // $container->alias(ServiceC::class, 'service-c-alias');
+    // Demonstrando aliases
+    $container->alias(ServiceC::class, 'service-c-alias');
 
-    // // Resolvendo com alias
-    // $serviceCFromAlias = $container->make('service-c-alias');
-    // $serviceCFromAlias->run(); // Output: "ServiceC is running
+    // Resolvendo com alias
+    $serviceCFromAlias = $container->make('service-c-alias');
+    $serviceCFromAlias->run();
 } catch(Exception $err) {
     echo $err->getMessage();
 }

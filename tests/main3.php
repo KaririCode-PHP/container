@@ -1,6 +1,7 @@
 <?php
 
 use KaririCode\Container\Container;
+use KaririCode\Container\ContainerBuilder;
 
 require __DIR__ . "/../vendor/autoload.php";
 
@@ -32,17 +33,13 @@ class ServiceE
 }
 
 // Criação do ContainerManager
-$container = Container::create();
-
-// Registrando um Singleton
+$container = ContainerBuilder::create();
 $container->singleton(Config::class);
 
-// Criando instância de ServiceE
 $serviceE = $container->make(ServiceE::class);
-$serviceE->start(); // Output: "Conectando ao banco de dados em localhost."
+$serviceE->start();
 
-// Verificando se o Singleton é o mesmo objeto
 $config1 = $container->make(Config::class);
 $config2 = $container->make(Config::class);
 
-var_dump($config1 == $config2); // Output: bool(true)
+var_dump($config1 === $config2 ? "Config::class é um Singleton" : "Config::class NÃO é um Singleton"); // Output: bool(true)

@@ -1,13 +1,14 @@
 <?php
 
-namespace KaririCode\Container;
+namespace KaririCode\Container\Resolution\Decorators;
 
-use KaririCode\Container\Contracts\ContainerDecorator;
 use KaririCode\Container\Contracts\Decorator;
+use KaririCode\Container\Contracts\DecoratorManager as DecoratorManagerContract;
 use KaririCode\Container\Exceptions\DecoratorResolutionException;
 
-class DecoratorManager implements ContainerDecorator
+class DecoratorManager implements DecoratorManagerContract
 {
+    /** @var array<string, array<string|Decorator>> */
     private array $registeredDecorators = [];
 
     public function registerDecorator(string $abstract, string|Decorator $decorator): void
@@ -15,25 +16,18 @@ class DecoratorManager implements ContainerDecorator
         if (!isset($this->registeredDecorators[$abstract])) {
             $this->registeredDecorators[$abstract] = [];
         }
+
         $this->registeredDecorators[$abstract][] = $decorator;
     }
 
-    /**
-        * Apply registered decorators to an object.
-        *
-        * @param string $abstract The abstract type to be decorated.
-        * @param object $object The object to be decorated.
-        * @return object The decorated object.
-        */
-    public function applyDecorators(string $abstract, object $object): object
+    public function applyDecorators(string $abstract, object $instance): object
     {
         if (!isset($this->registeredDecorators[$abstract])) {
-            return $object; // No decorators to apply
+            return $instance;
         }
 
         foreach ($this->registeredDecorators[$abstract] as $decorator) {
             if (is_string($decorator)) {
-                // If the decorator is a string, instantiate it
                 $decorator = new $decorator();
             }
 
@@ -41,9 +35,9 @@ class DecoratorManager implements ContainerDecorator
                 throw DecoratorResolutionException::invalidDecorator($decorator, $abstract);
             }
 
-            $object = $decorator->decorate($object);
+            $instance = $decorator->decorate($instance);
         }
 
-        return $object;
+        return $instance;
     }
 }
