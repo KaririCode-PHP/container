@@ -2,6 +2,7 @@
 
 namespace KaririCode\Container;
 
+use KaririCode\Container\Contracts\ContainerBinding;
 use KaririCode\Container\Contracts\ContainerDecorator;
 use KaririCode\Container\Contracts\ContainerExtension;
 use KaririCode\Container\Contracts\ContainerInstance;
@@ -43,31 +44,44 @@ class ResolutionManager implements ContainerResolution
     {
         $abstract = $this->instanceManager->getAlias($abstract) ?? $abstract;
 
-        try {
-            $reflector = new ReflectionClass($abstract);
-        } catch (ReflectionException $e) {
-            throw new BindingResolutionException("Error reflecting class {$abstract}.", 0, $e);
+
+        if ($instance = $this->instanceManager->getInstance($abstract)) {
+            return $instance;
         }
+        return $this->resolve($abstract, $parameters);
+    }
+
+    private function resolve(string|callable $concrete, array $parameters): object
+    {
+        if (is_callable($concrete)) {
+            return $this->dependencyResolver->resolveCallable($concrete, $parameters);
+        }
+
+        try {
+            $reflector = new ReflectionClass($concrete);
+        } catch (ReflectionException $e) {
+            throw BindingResolutionException::reflectionError($concrete, $e);
+        }
+
 
         if (!$reflector->isInstantiable()) {
-            throw new BindingResolutionException("Cannot instantiate class {$abstract}.");
+            throw BindingResolutionException::nonInstantiable($concrete);
         }
 
-        $object = is_null($reflector->getConstructor())
-            ? new $abstract()
-            : $reflector->newInstanceArgs(
-                $this->dependencyResolver->resolveConstructorParameters(
-                    $reflector->getConstructor()->getParameters(),
-                    $parameters
-                )
-            );
+        $constructor = $reflector->getConstructor();
+        $dependencies = $constructor
+        ? $this->dependencyResolver->resolveConstructorParameters($constructor->getParameters(), $parameters)
+        : [];
 
+        $object = $constructor ? $reflector->newInstanceArgs($dependencies) : new $concrete();
+
+        return $this->applyExtensionsAndDecorators($concrete, $object);
+    }
+
+    private function applyExtensionsAndDecorators(string $abstract, object $object): object
+    {
         $object = $this->extensionManager->applyExtensions($abstract, $object);
-
-        // Usar o DecoratorManager para aplicar os decorators
-        $object = $this->decoratorManager->applyDecorators($abstract, $object);
-
-        return $object;
+        return $this->decoratorManager->applyDecorators($abstract, $object);
     }
 
     /**
@@ -92,7 +106,6 @@ class ResolutionManager implements ContainerResolution
     {
         $this->extendedBindings[$abstract][] = $closure;
     }
-
 
     /**
      * Registra um decorator para um tipo específico.

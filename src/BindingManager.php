@@ -65,6 +65,18 @@ class BindingManager implements ContainerBinding
     }
 
     /**
+     * Get a binding from the container.
+     *
+     * @param string $abstract The abstract type to retrieve the binding for.
+     * @return array|null The binding information, or null if the binding doesn't exist.
+     */
+    public function getBinding(string $abstract): ?array
+    {
+        return $this->bindings[$abstract] ?? null;
+    }
+
+
+    /**
      * Get the container's current bindings.
      *
      * @return array

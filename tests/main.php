@@ -4,12 +4,13 @@ use KaririCode\Container\Container;
 
 require __DIR__ . "/../vendor/autoload.php";
 
-// Importa as classes do Container
-
-// Exemplo de classes para uso no container
-class ServiceA
+interface InterfaceA
 {
-    public function execute()
+    public function execute(): void;
+}
+class ServiceA implements InterfaceA
+{
+    public function execute(): void
     {
         echo "ServiceA is executing.\n";
     }
@@ -17,7 +18,7 @@ class ServiceA
 
 class ServiceB
 {
-    public function __construct(private ServiceA $serviceA)
+    public function __construct(private InterfaceA $serviceA)
     {
     }
 
@@ -28,40 +29,18 @@ class ServiceB
     }
 }
 
-class ServiceC
-{
-    public function run()
-    {
-        echo "ServiceC is running.\n";
-    }
+try {
+    // Criação do ContainerManager
+    $container = Container::create();
+    $container->bind(InterfaceA::class, ServiceA::class);
+    $bindings = $container->getBindings();
+
+    $serviceB = $container->make(ServiceB::class);
+    $serviceB->run();
+
+} catch(Exception $err) {
+
+    echo "Erro ao instanciar ServiceB: " . $e->getMessage();
+    echo "\nStack Trace: " . $e->getTraceAsString();
+
 }
-
-// Criação do ContainerManager
-$container = Container::create();
-
-// Registrando bindings no container
-$container->bind(ServiceA::class);
-$container->bind(ServiceB::class, function () use ($container) {
-    return new ServiceB($container->make(ServiceA::class));
-});
-$container->bind(ServiceC::class);
-
-// Registrando um singleton
-$container->singleton(ServiceC::class);
-
-// Criando instâncias e chamando métodos
-$serviceA = $container->make(ServiceA::class);
-$serviceB = $container->make(ServiceB::class);
-$serviceC = $container->make(ServiceC::class);
-
-// Executando métodos para demonstrar uso do container
-$serviceA->execute(); // Output: "ServiceA is executing."
-$serviceB->run(); // Output: "ServiceB is running." e "ServiceA is executing."
-$serviceC->run(); // Output: "ServiceC is running."
-
-// Demonstrando aliases
-$container->alias(ServiceC::class, 'service-c-alias');
-
-// Resolvendo com alias
-$serviceCFromAlias = $container->make('service-c-alias');
-$serviceCFromAlias->run(); // Output: "ServiceC is running

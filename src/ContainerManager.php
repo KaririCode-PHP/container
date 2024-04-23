@@ -39,6 +39,12 @@ final class ContainerManager implements Container
         $this->bindingManager->bind($abstract, $concrete, $parameters);
     }
 
+
+    public function getBindings(): array
+    {
+        return $this->bindingManager->getBindings();
+    }
+
     /**
      * Register a shared instance with the container.
      *

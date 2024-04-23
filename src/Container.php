@@ -14,7 +14,7 @@ class Container
             $instanceManager,
             new ExtensionManager(),
             new DecoratorManager(),
-            new DependencyResolver(),
+            new DependencyResolver($bindingManager),
         );
 
         return new ContainerManager($instanceManager, $resolutionManager, $bindingManager);

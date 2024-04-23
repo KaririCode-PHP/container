@@ -2,7 +2,9 @@
 
 namespace KaririCode\Container\Resolvers;
 
+use KaririCode\Container\Contracts\ContainerBinding;
 use KaririCode\Container\Exceptions\BindingResolutionException;
+use ReflectionMethod;
 use ReflectionParameter;
 
 /**
@@ -10,6 +12,11 @@ use ReflectionParameter;
  */
 class DependencyResolver
 {
+    public function __construct(
+        private ContainerBinding $bindingManager
+    ) {
+
+    }
     /**
      * Resolve constructor parameters for an instantiable class.
      *
@@ -35,7 +42,7 @@ class DependencyResolver
 
             // If a type hint exists, resolve based on the expected type
             if ($paramType && !$paramType->isBuiltin()) {
-                $resolved[] = $this->resolveByType($paramType->getName());
+                $resolved[] = $this->resolveConcreteImplementation($paramType->getName());
             } else {
                 // If no type hint, check if there's a default value
                 if ($param->isDefaultValueAvailable()) {
@@ -60,7 +67,7 @@ class DependencyResolver
     public function resolveCallable(callable $callable, array $parameters): mixed
     {
         // Determine the callable's type
-        $reflector = is_array($callable) ? new \ReflectionMethod($callable[0], $callable[1]) : new \ReflectionFunction($callable);
+        $reflector = is_array($callable) ? new ReflectionMethod($callable[0], $callable[1]) : new \ReflectionFunction($callable);
 
         // Get the callable's parameters and resolve them
         $callableParams = $reflector->getParameters();
@@ -86,15 +93,30 @@ class DependencyResolver
     }
 
     /**
-     * Resolve an object by its type.
-     *
-     * @param string $type The type to be resolved.
-     * @return object The resolved object.
-     */
-    protected function resolveByType(string $type): object
+ * Resolve a concrete implementation for a given abstract (interface, abstract class or alias).
+ *
+ * @param string $abstract The abstract to be resolved.
+ * @return object The resolved concrete implementation.
+ * @throws BindingResolutionException If the abstract cannot be resolved.
+ */
+    protected function resolveConcreteImplementation(string $abstract): object
     {
-        // Logic to resolve by type
-        // This can involve creating an instance of the specified type
-        return new $type();
+        if (interface_exists($abstract)) {
+            // If it's an interface, get the concrete implementation from the BindingManager
+            $binding = $this->bindingManager->getBinding($abstract);
+
+            if ($binding) {
+                $concrete = $binding['concrete'];
+                return $this->resolveConcreteImplementation($concrete);
+            } else {
+                throw BindingResolutionException::nonInstantiable($abstract);
+            }
+        }
+
+        if (!class_exists($abstract)) {
+            throw BindingResolutionException::classDosNotExists($abstract);
+        }
+
+        return new $abstract();
     }
 }

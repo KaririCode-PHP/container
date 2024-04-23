@@ -76,4 +76,15 @@ final class BindingResolutionException extends Exception
     {
         return new self("Invalid parameter [$parameter] in $context resolution.");
     }
+
+    /**
+     * Create an exception for invalid class does not exists
+     *
+     * @param string $class The name of the parameter that caused the issue.
+     * @return static
+     */
+    public static function classDosNotExists(string $class): self
+    {
+        return new self("Class [$class] does not exists");
+    }
 }
