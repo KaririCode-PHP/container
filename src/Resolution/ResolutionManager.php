@@ -61,4 +61,9 @@ class ResolutionManager implements Resolution
         $object = $this->extension->applyExtensions($abstract, $object);
         return $this->decoratorManager->applyDecorators($abstract, $object);
     }
+
+    public function call(callable $callable, array $parameters = []): mixed
+    {
+        return $this->dependencyResolver->resolveCallable($callable, $parameters);
+    }
 }
