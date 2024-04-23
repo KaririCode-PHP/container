@@ -2,7 +2,6 @@
 
 namespace KaririCode\Container;
 
-use KaririCode\Container\Contracts\ContainerBinding;
 use KaririCode\Container\Contracts\ContainerDecorator;
 use KaririCode\Container\Contracts\ContainerExtension;
 use KaririCode\Container\Contracts\ContainerInstance;
