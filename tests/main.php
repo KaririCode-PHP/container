@@ -60,53 +60,54 @@ class Config
     }
 }
 
-// $container->singleton(Config::class);
-// $config1 = $container->make(Config::class);
-// $config2 = $container->make(Config::class);
+$container->singleton(Config::class);
+$config1 = $container->make(Config::class);
+$config2 = $container->make(Config::class);
+echo $config1 === $config2 ? "Config::class é um Singleton.\n" : "Config::class NÃO é um Singleton.\n"; // Deve mostrar que é Singleton
 
-// echo $config1 === $config2 ? "Config::class é um Singleton.\n" : "Config::class NÃO é um Singleton.\n"; // Deve mostrar que é Singleton
+// Demonstrando Instance
+$container->getInstanceStore()->instance(LoggerInterface::class, new FileLogger());
+$fileLogger = $container->make(LoggerInterface::class);
+$fileLogger->log("Usando instância de FileLogger."); // Deve mostrar "Logging to a file: Usando instância de FileLogger."
 
-// // Demonstrando Instance
-$container->instance()->instance(LoggerInterface::class, new FileLogger());
+// Demonstrando Decorator
+class ServiceD
+{
+    public function perform(): void
+    {
+        echo "ServiceD está realizando uma tarefa.\n";
+    }
+}
 
+class LoggingDecorator extends Decorator
+{
+    public function perform(): void
+    {
+        echo "Logging: Antes de executar.\n";
+        $this->component->perform();
+        echo "Logging: Depois de executar.\n";
+    }
+}
 
-// $fileLogger = $container->make(LoggerInterface::class);
-// $fileLogger->log("Usando instância de FileLogger."); // Deve mostrar "Logging to a file: Usando instância de FileLogger."
+$container->decorate(ServiceD::class, LoggingDecorator::class);
+$serviceD = $container->make(ServiceD::class);
+$serviceD->perform(); // Deve mostrar "Logging: Antes de executar.", "ServiceD está realizando uma tarefa.", "Logging: Depois de executar."
 
-// Demonstrando Extend
-$container->extend(LoggerInterface::class, function (LoggerInterface $logger) {
-    echo "Aplicando extensão.\n";
-    return $logger;
-});
+// Demonstrando Alias
+$container->alias(LoggerInterface::class, 'logger');
+$loggerAlias = $container->make('logger');
+$loggerAlias->log("Usando o alias para Logger."); // Deve mostrar "Logging to a file: Usando o alias para Logger."
 
-// $container->make(LoggerInterface::class); // Deve mostrar "Aplicando extensão."
+// Demonstrando resolução de métodos
 
-// // Demonstrando Decorator
-// class ServiceD
-// {
-//     public function perform(): void
-//     {
-//         echo "ServiceD está realizando uma tarefa.\n";
-//     }
-// }
+class Calculator
+{
+    public function add(int $a, int $b): int
+    {
+        return $a + $b;
+    }
+}
 
-// class LoggingDecorator extends Decorator
-// {
-//     public function perform(): void
-//     {
-//         echo "Logging: Antes de executar.\n";
-//         $this->component->perform();
-//         echo "Logging: Depois de executar.\n";
-//     }
-// }
-
-// $container->decorate(ServiceD::class, LoggingDecorator::class);
-
-// $serviceD = $container->make(ServiceD::class);
-// $serviceD->perform(); // Deve mostrar "Logging: Antes de executar.", "ServiceD está realizando uma tarefa.", "Logging: Depois de executar."
-
-// // Demonstrando Alias
-// $container->alias(LoggerInterface::class, 'logger');
-
-// $loggerAlias = $container->make('logger');
-// $loggerAlias->log("Usando o alias para Logger."); // Deve mostrar "Logging to a file: Usando o alias para Logger."
+$calculator = $container->make(Calculator::class);
+$result = $container->call([$calculator, 'add'], ['a' => 5, 'b' => 3]);
+echo "O resultado da soma é: $result\n";

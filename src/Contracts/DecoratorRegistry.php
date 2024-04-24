@@ -2,7 +2,7 @@
 
 namespace KaririCode\Container\Contracts;
 
-interface DecoratorManager
+interface DecoratorRegistry
 {
     public function registerDecorator(string $abstract, string|Decorator $decorator): void;
 

@@ -2,15 +2,13 @@
 
 namespace KaririCode\Container\Bindings;
 
-use KaririCode\Container\Contracts\Binding;
+use KaririCode\Container\Contracts\BindingRegistry as BindingRegistryContract;
 use KaririCode\Container\Exceptions\BindingResolutionException;
 
-class BindingManager implements Binding
+class BindingRegistry implements BindingRegistryContract
 {
-    /** @var array<string, array{concrete: string|callable|null, parameters: array}> */
     private array $bindings = [];
 
-    /** @var array<string, string|callable|null> */
     private array $singletons = [];
 
     public function bind(string $abstract, string|callable|null $concrete = null, array $parameters = []): void

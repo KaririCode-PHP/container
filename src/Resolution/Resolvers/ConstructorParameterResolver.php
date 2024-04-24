@@ -1,17 +1,17 @@
 <?php
 
-namespace KaririCode\Container\Resolution;
+namespace KaririCode\Container\Resolution\Resolvers;
 
-use KaririCode\Container\Contracts\Binding;
-use KaririCode\Container\Contracts\DependencyResolver as DependencyResolverContract;
+use KaririCode\Container\Contracts\BindingRegistry;
+use KaririCode\Container\Contracts\DependencyResolver;
 use KaririCode\Container\Exceptions\BindingResolutionException;
-use ReflectionFunction;
-use ReflectionMethod;
 
-class DependencyResolver implements DependencyResolverContract
+class ConstructorParameterResolver
 {
-    public function __construct(private Binding $bindingManager)
-    {
+    public function __construct(
+        private BindingRegistry $bindingRegistry,
+        private DependencyResolver $dependencyResolver
+    ) {
     }
 
     public function resolveConstructorParameters(array $constructorParams, array $parameters): array
@@ -39,33 +39,10 @@ class DependencyResolver implements DependencyResolverContract
         return $resolved;
     }
 
-    public function resolveCallable(callable $callable, array $parameters): mixed
-    {
-        $reflector = is_array($callable) ? new ReflectionMethod($callable[0], $callable[1]) : new ReflectionFunction($callable);
-
-        $callableParams = $reflector->getParameters();
-        $resolvedParams = [];
-
-        foreach ($callableParams as $param) {
-            $paramName = $param->getName();
-
-            if (array_key_exists($paramName, $parameters)) {
-                $resolvedParams[] = $parameters[$paramName];
-            } elseif ($param->isDefaultValueAvailable()) {
-                $resolvedParams[] = $param->getDefaultValue();
-            } else {
-                throw BindingResolutionException::invalidParameter($paramName, 'Callable');
-            }
-        }
-
-        return $reflector->invokeArgs($callable, $resolvedParams);
-    }
-
     private function resolveConcreteImplementation(string $abstract): object
     {
         if (interface_exists($abstract)) {
-            $binding = $this->bindingManager->getBinding($abstract);
-
+            $binding = $this->bindingRegistry->getBinding($abstract);
             if ($binding) {
                 $concrete = $binding['concrete'];
                 return $this->resolveConcreteImplementation($concrete);
@@ -78,6 +55,6 @@ class DependencyResolver implements DependencyResolverContract
             throw BindingResolutionException::classDoesNotExists($abstract);
         }
 
-        return new $abstract();
+        return $this->dependencyResolver->make($abstract);
     }
 }

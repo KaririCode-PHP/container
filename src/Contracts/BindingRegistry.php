@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Contracts;
 
-interface Binding
+interface BindingRegistry
 {
     public function bind(string $abstract, string|callable|null $concrete = null, array $parameters = []): void;
 

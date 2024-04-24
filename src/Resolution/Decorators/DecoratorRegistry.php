@@ -3,10 +3,10 @@
 namespace KaririCode\Container\Resolution\Decorators;
 
 use KaririCode\Container\Contracts\Decorator;
-use KaririCode\Container\Contracts\DecoratorManager as DecoratorManagerContract;
+use KaririCode\Container\Contracts\DecoratorRegistry as DecoratorRegistryContract;
 use KaririCode\Container\Exceptions\DecoratorResolutionException;
 
-class DecoratorManager implements DecoratorManagerContract
+class DecoratorRegistry implements DecoratorRegistryContract
 {
     /** @var array<string, array<string|Decorator>> */
     private array $registeredDecorators = [];

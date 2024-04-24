@@ -2,9 +2,9 @@
 
 namespace KaririCode\Container\Instances;
 
-use KaririCode\Container\Contracts\Instance;
+use KaririCode\Container\Contracts\InstanceStore as InstanceStoreContract;
 
-final class InstanceManager implements Instance
+final class InstanceStore implements InstanceStoreContract
 {
     /** @var array<string, object> */
     private array $instances = [];

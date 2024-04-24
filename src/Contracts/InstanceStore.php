@@ -2,7 +2,7 @@
 
 namespace KaririCode\Container\Contracts;
 
-interface Instance
+interface InstanceStore
 {
     public function instance(string $abstract, object $instance): void;
 
