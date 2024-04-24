@@ -14,8 +14,10 @@ class ConstructorParameterResolver
     ) {
     }
 
-    public function resolveConstructorParameters(array $constructorParams, array $parameters): array
-    {
+    public function resolveConstructorParameters(
+        array $constructorParams,
+        array $parameters
+    ): array {
         $resolved = [];
 
         foreach ($constructorParams as $param) {
@@ -26,6 +28,7 @@ class ConstructorParameterResolver
                 $resolved[] = $parameters[$paramName];
                 continue;
             }
+
 
             if ($paramType && !$paramType->isBuiltin()) {
                 $resolved[] = $this->resolveConcreteImplementation($paramType->getName());

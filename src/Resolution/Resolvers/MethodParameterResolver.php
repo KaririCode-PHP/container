@@ -3,7 +3,6 @@
 namespace KaririCode\Container\Resolution\Resolvers;
 
 use Closure;
-use KaririCode\Container\Contracts\BindingRegistry;
 use KaririCode\Container\Contracts\DependencyResolver;
 use KaririCode\Container\Exceptions\BindingResolutionException;
 use ReflectionFunction;
@@ -12,7 +11,6 @@ use ReflectionMethod;
 class MethodParameterResolver
 {
     public function __construct(
-        private BindingRegistry $bindingRegistry,
         private DependencyResolver $dependencyResolver
     ) {
     }

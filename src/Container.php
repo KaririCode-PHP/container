@@ -20,8 +20,11 @@ final class Container implements ContainerContract
         $this->binding = $dependencyResolver->getBindingRegistry();
     }
 
-    public function bind(string $abstract, string|callable|null $concrete = null, array $parameters = []): void
-    {
+    public function bind(
+        string $abstract,
+        string|callable|null $concrete = null,
+        array $parameters = []
+    ): void {
         $this->binding->bind(
             $abstract,
             $concrete,
@@ -29,8 +32,10 @@ final class Container implements ContainerContract
         );
     }
 
-    public function singleton(string $abstract, string|callable|null $concrete = null): void
-    {
+    public function singleton(
+        string $abstract,
+        string|callable|null $concrete = null
+    ): void {
         $this->binding->singleton($abstract, $concrete);
         $this->instanceStore->instance(
             $abstract,
@@ -38,18 +43,24 @@ final class Container implements ContainerContract
         );
     }
 
-    public function make(string|callable $abstract, array $parameters = []): object
-    {
+    public function make(
+        string|callable $abstract,
+        array $parameters = []
+    ): object {
         return $this->dependencyResolver->make($abstract, $parameters);
     }
 
-    public function call(callable $callable, array $parameters = []): mixed
-    {
+    public function call(
+        callable $callable,
+        array $parameters = []
+    ): mixed {
         return $this->dependencyResolver->call($callable, $parameters);
     }
 
-    public function decorate(string $abstract, Decorator|string $decorator): void
-    {
+    public function decorate(
+        string $abstract,
+        Decorator|string $decorator
+    ): void {
         $this->dependencyResolver->getDecoratorRegistry()->registerDecorator(
             $abstract,
             $decorator

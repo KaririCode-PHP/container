@@ -19,7 +19,7 @@ class DependencyResolver implements DependencyResolverContract
         private BindingRegistry $bindingRegistry,
         private DecoratorRegistry $decoratorRegistry
     ) {
-        $this->methodParameterResolver = new MethodParameterResolver($this->bindingRegistry, $this);
+        $this->methodParameterResolver = new MethodParameterResolver($this);
     }
 
     public function make(string $abstract, array $parameters = []): object
@@ -28,6 +28,16 @@ class DependencyResolver implements DependencyResolverContract
 
         if ($instance = $this->instanceStore->getInstance($abstract)) {
             return $instance;
+        }
+
+        $binding = $this->bindingRegistry->getBinding($abstract);
+
+        if ($binding) {
+            $concrete = $binding['concrete'];
+            $bindingParameters = $binding['parameters'] ?? [];
+
+            $allParameters = array_merge($bindingParameters, $parameters);
+            return $this->resolve($concrete, $allParameters);
         }
 
         return $this->resolve($abstract, $parameters);

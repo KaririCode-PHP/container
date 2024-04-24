@@ -27,6 +27,7 @@ class ConsoleLogger implements LoggerInterface
     }
 }
 
+
 class Application
 {
     public function __construct(private LoggerInterface $logger)
@@ -39,6 +40,27 @@ class Application
     }
 }
 
+
+interface Notification
+{
+    public function send(): void;
+}
+
+class SMSSender implements Notification
+{
+    public function send(): void
+    {
+        echo "Mensage is showing";
+    }
+}
+class Command
+{
+    public function __invoke(Notification $notifitor): void
+    {
+        $notifitor->send();
+    }
+}
+
 // Criando o container e registrando bindings
 $container = ContainerBuilder::create();
 $container->bind(LoggerInterface::class, ConsoleLogger::class);
@@ -46,6 +68,14 @@ $container->bind(LoggerInterface::class, ConsoleLogger::class);
 // Criando uma instância para injeção de interface
 $application = $container->make(Application::class);
 $application->execute(); // Deve mostrar "Logging to console: Application is running"
+
+
+// $container->instanceStore->instance(Notification::class, new SMSSender());
+// $command = $container->make(Command::class);
+
+// $container->bind(Command::class, null, ['notifitor' => $container->make(Notification::class)]);
+// $container->call($command);
+
 
 // Demonstrando Singleton
 class Config
