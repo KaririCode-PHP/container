@@ -20,12 +20,7 @@ final class ContainerBuilder
             $decoratorRegistry,
         );
 
-        return new Container(
-            $instanceStore,
-            $bindingRegistry,
-            $decoratorRegistry,
-            $dependencyResolver
-        );
+        return new Container($dependencyResolver);
 
     }
 }

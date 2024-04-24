@@ -66,7 +66,7 @@ $config2 = $container->make(Config::class);
 echo $config1 === $config2 ? "Config::class é um Singleton.\n" : "Config::class NÃO é um Singleton.\n"; // Deve mostrar que é Singleton
 
 // Demonstrando Instance
-$container->getInstanceStore()->instance(LoggerInterface::class, new FileLogger());
+$container->instanceStore->instance(LoggerInterface::class, new FileLogger());
 $fileLogger = $container->make(LoggerInterface::class);
 $fileLogger->log("Usando instância de FileLogger."); // Deve mostrar "Logging to a file: Usando instância de FileLogger."
 
@@ -111,3 +111,21 @@ class Calculator
 $calculator = $container->make(Calculator::class);
 $result = $container->call([$calculator, 'add'], ['a' => 5, 'b' => 3]);
 echo "O resultado da soma é: $result\n";
+
+// Demonstrando getInstances(), getAliases(), getBindings() e getSingletons()
+$instances = $container->instanceStore->getInstances();
+$aliases = $container->instanceStore->getAliases();
+$bindings = $container->binding->getBindings();
+$singletons = $container->binding->getSingletons();
+
+echo "Instâncias:\n";
+print_r($instances);
+
+echo "\nAliases:\n";
+print_r($aliases);
+
+echo "\nBindings:\n";
+print_r($bindings);
+
+echo "\nSingletons:\n";
+print_r($singletons);

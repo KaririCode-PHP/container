@@ -10,10 +10,6 @@ interface Container
     public function singleton(string $abstract, string|callable|null $concrete = null): void;
     public function make(string|callable $abstract, array $parameters = []): object;
     public function call(callable $callable, array $parameters = []): mixed;
-    public function decorate(string $abstract, Decorator $decorator): void;
+    public function decorate(string $abstract, Decorator|string $decorator): void;
     public function alias(string $abstract, string $alias): void;
-    public function getBindingRegistry(): BindingRegistry;
-    public function getInstanceStore(): InstanceStore;
-    public function getDecoratorRegistry(): DecoratorRegistry;
-    public function getDependencyResolver(): DependencyResolver;
 }

@@ -52,9 +52,7 @@ class DependencyResolver implements DependencyResolverContract
 
         $object = $constructor ? $reflector->newInstanceArgs($dependencies) : new $concrete();
 
-        $object = $this->decoratorRegistry->applyDecorators($concrete, $object);
-
-        return $object;
+        return $this->decoratorRegistry->applyDecorators($concrete, $object);
     }
 
     public function call(callable $callable, array $parameters = []): mixed
@@ -67,5 +65,20 @@ class DependencyResolver implements DependencyResolverContract
     {
         $methodParameterResolver = new MethodParameterResolver($this->bindingRegistry, $this);
         return $methodParameterResolver->resolveCallable($callable, $parameters);
+    }
+
+    public function getInstanceStore(): InstanceStore
+    {
+        return $this->instanceStore;
+    }
+
+    public function getBindingRegistry(): BindingRegistry
+    {
+        return $this->bindingRegistry;
+    }
+
+    public function getDecoratorRegistry(): DecoratorRegistry
+    {
+        return $this->decoratorRegistry;
     }
 }
