@@ -1,0 +1,105 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+left to right direction
+
+package "KaririCode.Container" {
+    ContainerBuilder *-- Container
+    Container --> KaririCode.Container.Resolution.Resolvers.DependencyResolver
+
+    ' Pacote do container
+    class Container implements KaririCode.Container.Contracts.ContainerContract {
+    }
+
+    class ContainerBuilder {
+        +create(): Container
+    }
+
+
+    class BindingRegistry implements KaririCode.Container.Contracts.BindingRegistryContract {
+    }
+
+    class InstanceStore implements KaririCode.Container.Contracts.InstanceStoreContract {
+    }
+
+}
+
+
+' Pacote para resolução de dependências e parâmetros
+package "KaririCode.Container.Resolution.Resolvers" {
+    DependencyResolver --> BindingRegistry
+    DependencyResolver --> InstanceStore
+    DependencyResolver --> MethodParameterResolver
+    DependencyResolver --> ConstructorParameterResolver
+    DependencyResolver --> KaririCode.Container.Resolution.Decorators.DecoratorRegistry
+
+    class DependencyResolver implements KaririCode.Container.Contracts.DependencyResolverContract {
+        +InstanceStore instanceStore
+        +BindingRegistry bindingRegistry
+
+        +make(string|callable, array): object
+        +resolve(string|callable, array): object
+        +call(callable, array): mixed
+    }
+
+    class ConstructorParameterResolver {
+        -BindingRegistry bindingRegistry
+        -DependencyResolver dependencyResolver
+        +resolveConstructorParameters(array, array): array
+    }
+
+    class MethodParameterResolver {
+        +resolveCallable(callable, array): mixed
+    }
+}
+
+' Pacote para decorators e seu registro
+package "KaririCode.Container.Resolution.Decorators" {
+    DecoratorRegistry --> Decorator
+
+    abstract class Decorator <<abstract>> implements KaririCode.Container.Contracts.DecoratorContract {
+        +decorate(object): Decorator
+    }
+
+    class DecoratorRegistry  implements KaririCode.Container.Contracts.DecoratorRegistryContract {
+        +registerDecorator(string, Decorator|string): void
+    }
+}
+
+' Pacote para contratos/interfaces (alinhado verticalmente)
+package "KaririCode.Container.Contracts" {
+    interface InstanceStoreContract {
+        +instance(string, object): void
+        +alias(string, string): void
+    }
+
+    interface ContainerContract {
+        +bind(string, callable|null, array): void
+        +singleton(string, callable|null): void
+        +make(string|callable, array): object
+        +call(callable, array): mixed
+        +decorate(string, Decorator|string): void
+        +alias(string, string): void
+    }
+
+    interface BindingRegistryContract {
+        +bind(string, callable|null, array): void
+        +singleton(string, callable|null): void
+    }
+
+    interface DecoratorContract {
+        +decorate(object): Decorator
+    }
+
+    interface DecoratorRegistryContract {
+        +registerDecorator(string, Decorator|string): void
+    }
+
+    interface DependencyResolverContract {
+        +make(string|callable, array): object
+        +call(callable, array): mixed
+    }
+
+
+}
+@enduml

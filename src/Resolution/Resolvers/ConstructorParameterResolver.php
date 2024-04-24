@@ -52,7 +52,7 @@ class ConstructorParameterResolver
         }
 
         if (!class_exists($abstract)) {
-            throw BindingResolutionException::classDoesNotExists($abstract);
+            throw BindingResolutionException::classDoesNotExist($abstract);
         }
 
         return $this->dependencyResolver->make($abstract);

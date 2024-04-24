@@ -8,7 +8,6 @@ use KaririCode\Container\Exceptions\BindingResolutionException;
 class BindingRegistry implements BindingRegistryContract
 {
     private array $bindings = [];
-
     private array $singletons = [];
 
     public function bind(string $abstract, string|callable|null $concrete = null, array $parameters = []): void
@@ -17,8 +16,12 @@ class BindingRegistry implements BindingRegistryContract
             throw BindingResolutionException::invalidAbstract($abstract);
         }
 
-        if (is_null($concrete)) {
-            $concrete = $abstract;
+        $concrete = $concrete ?? $abstract;
+
+        if (is_callable($concrete)) {
+            if (is_object($concrete) && method_exists($concrete, '__invoke') === false) {
+                throw BindingResolutionException::nonInstantiable($abstract);
+            }
         }
 
         $this->bindings[$abstract] = compact('concrete', 'parameters');
@@ -36,6 +39,10 @@ class BindingRegistry implements BindingRegistryContract
 
     public function getBinding(string $abstract): ?array
     {
+        if (empty($abstract)) {
+            throw BindingResolutionException::invalidAbstract($abstract);
+        }
+
         return $this->bindings[$abstract] ?? null;
     }
 

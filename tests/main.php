@@ -96,7 +96,7 @@ $serviceD->perform(); // Deve mostrar "Logging: Antes de executar.", "ServiceD e
 // Demonstrando Alias
 $container->alias(LoggerInterface::class, 'logger');
 $loggerAlias = $container->make('logger');
-$loggerAlias->log("Usando o alias para Logger."); // Deve mostrar "Logging to a file: Usando o alias para Logger."
+$loggerAlias->log("Usando o alias para Logger Walmir."); // Deve mostrar "Logging to a file: Usando o alias para Logger."
 
 // Demonstrando resolução de métodos
 
@@ -118,14 +118,14 @@ $aliases = $container->instanceStore->getAliases();
 $bindings = $container->binding->getBindings();
 $singletons = $container->binding->getSingletons();
 
-echo "Instâncias:\n";
-print_r($instances);
+// echo "Instâncias:\n";
+// print_r($instances);
 
-echo "\nAliases:\n";
-print_r($aliases);
+// echo "\nAliases:\n";
+// print_r($aliases);
 
-echo "\nBindings:\n";
-print_r($bindings);
+// echo "\nBindings:\n";
+// print_r($bindings);
 
-echo "\nSingletons:\n";
-print_r($singletons);
+// echo "\nSingletons:\n";
+// print_r($singletons);

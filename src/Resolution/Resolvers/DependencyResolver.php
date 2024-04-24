@@ -12,14 +12,17 @@ use ReflectionException;
 
 class DependencyResolver implements DependencyResolverContract
 {
+    private MethodParameterResolver $methodParameterResolver;
+
     public function __construct(
         private InstanceStore $instanceStore,
         private BindingRegistry $bindingRegistry,
         private DecoratorRegistry $decoratorRegistry
     ) {
+        $this->methodParameterResolver = new MethodParameterResolver($this->bindingRegistry, $this);
     }
 
-    public function make(string|callable $abstract, array $parameters = []): object
+    public function make(string $abstract, array $parameters = []): object
     {
         $abstract = $this->instanceStore->getAlias($abstract) ?? $abstract;
 
@@ -33,7 +36,7 @@ class DependencyResolver implements DependencyResolverContract
     private function resolve(string|callable $concrete, array $parameters): object
     {
         if (is_callable($concrete)) {
-            return $this->resolveCallable($concrete, $parameters);
+            return $this->methodParameterResolver->resolveCallable($concrete, $parameters);
         }
 
         try {
@@ -47,24 +50,24 @@ class DependencyResolver implements DependencyResolverContract
         }
 
         $constructor = $reflector->getConstructor();
-        $constructorParameterResolver = new ConstructorParameterResolver($this->bindingRegistry, $this);
-        $dependencies = $constructor ? $constructorParameterResolver->resolveConstructorParameters($constructor->getParameters(), $parameters) : [];
+        $dependencies = $constructor
+            ? (new ConstructorParameterResolver($this->bindingRegistry, $this))->resolveConstructorParameters($constructor->getParameters(), $parameters)
+            : [];
 
-        $object = $constructor ? $reflector->newInstanceArgs($dependencies) : new $concrete();
+        $object = $constructor
+            ? $reflector->newInstanceArgs($dependencies)
+            : new $concrete();
 
         return $this->decoratorRegistry->applyDecorators($concrete, $object);
     }
 
     public function call(callable $callable, array $parameters = []): mixed
     {
-        $methodParameterResolver = new MethodParameterResolver($this->bindingRegistry, $this);
-        return $methodParameterResolver->resolveCallable($callable, $parameters);
-    }
-
-    private function resolveCallable(callable $callable, array $parameters): mixed
-    {
-        $methodParameterResolver = new MethodParameterResolver($this->bindingRegistry, $this);
-        return $methodParameterResolver->resolveCallable($callable, $parameters);
+        try {
+            return $this->methodParameterResolver->resolveCallable($callable, $parameters);
+        } catch (ReflectionException $e) {
+            throw BindingResolutionException::reflectionError("Callable resolution error.", $e);
+        }
     }
 
     public function getInstanceStore(): InstanceStore

@@ -17,7 +17,7 @@ final class Container implements ContainerContract
         private DependencyResolver $dependencyResolver
     ) {
         $this->instanceStore = $dependencyResolver->getInstanceStore();
-        $this->binding  = $dependencyResolver->getBindingRegistry();
+        $this->binding = $dependencyResolver->getBindingRegistry();
     }
 
     public function bind(string $abstract, string|callable|null $concrete = null, array $parameters = []): void

@@ -2,6 +2,7 @@
 
 namespace KaririCode\Container\Resolution\Resolvers;
 
+use Closure;
 use KaririCode\Container\Contracts\BindingRegistry;
 use KaririCode\Container\Contracts\DependencyResolver;
 use KaririCode\Container\Exceptions\BindingResolutionException;
@@ -18,7 +19,11 @@ class MethodParameterResolver
 
     public function resolveCallable(callable $callable, array $parameters): mixed
     {
-        $reflector = is_array($callable) ? new ReflectionMethod($callable[0], $callable[1]) : new ReflectionFunction($callable);
+        $reflector = is_array($callable)
+            ? new ReflectionMethod($callable[0], $callable[1])
+            : new ReflectionFunction(Closure::fromCallable($callable));
+
+
         $callableParams = $reflector->getParameters();
         $resolvedParams = [];
 
@@ -33,6 +38,8 @@ class MethodParameterResolver
             }
         }
 
-        return is_array($callable) ? $reflector->invokeArgs($callable[0], $resolvedParams) : $reflector->invokeArgs($callable, $resolvedParams);
+        return is_array($callable)
+            ? $reflector->invokeArgs($callable[0], $resolvedParams)
+            : $reflector->invokeArgs($resolvedParams);
     }
 }
