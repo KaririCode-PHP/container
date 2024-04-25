@@ -137,6 +137,7 @@ run-script: check-environment check-container-running
 cs-fix: check-environment check-container-running
 	@echo "${GREEN}${INFO} Corrigindo o estilo do código com PHP CS Fixer...${NC}"
 	$(EXEC_PHP) ./vendor/bin/php-cs-fixer fix
+	$(EXEC_PHP) ./vendor/bin/phpcbf src/ tests/
 	@echo "${GREEN}${CHECK_MARK} Estilo do código corrigido!${NC}"
 
 ## cs-check: Executa o PHP_CodeSniffer para verificar o estilo do código

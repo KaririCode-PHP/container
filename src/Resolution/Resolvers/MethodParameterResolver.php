@@ -1,14 +1,40 @@
 <?php
 
+declare(strict_types=1);
+/*
+ * This file is part of the KaririCode Framework.
+ *
+ * @author Walmir Silva <community@kariricode.club>
+ * @link https://kariricode.org/
+ *
+ * @since 1.0.0
+ */
+
 namespace KaririCode\Container\Resolution\Resolvers;
 
-use KaririCode\Container\Exceptions\DependencyResolverException;
+use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use ReflectionFunction;
 use ReflectionMethod;
 
+/*
+ * Class MethodParameterResolver
+ *
+ * The MethodParameterResolver class is responsible for resolving method parameters and callables
+ * in the dependency injection container.
+ */
 final class MethodParameterResolver
 {
     use ParameterResolverTrait;
+
+    /*
+     * Invokes the given method or callable with the resolved parameters.
+     *
+     * @param ReflectionFunction|ReflectionMethod $reflector The reflection object for the method or callable.
+     * @param callable $callable The callable to be invoked.
+     * @param array $resolvedParams The resolved parameters.
+     *
+     * @return mixed The return value of the callable.
+     */
 
     private function invokeMethod(
         ReflectionFunction|ReflectionMethod $reflector,
@@ -22,7 +48,17 @@ final class MethodParameterResolver
         return $reflector->invokeArgs($resolvedParams);
     }
 
-    // Resolve um callable e seus parâmetros
+
+    /*
+     * Resolves the callable and its parameters.
+     *
+     * @param callable $callable The callable to be resolved.
+     * @param array $providedParameters An array of provided parameters.
+     *
+     * @return mixed The return value of the callable.
+     *
+     * @throws DependencyResolverException If an invalid parameter is encountered.
+     */
     public function resolveCallable(
         callable $callable,
         array $providedParameters = []
@@ -40,11 +76,11 @@ final class MethodParameterResolver
             } elseif ($param->isDefaultValueAvailable()) {
                 $resolvedParameters[] = $param->getDefaultValue();
             } else {
-                throw DependencyResolverException::invalidParameter($paramName, 'Callable');
+                throw DependencyInjectionResolverException::invalidParameter($paramName, 'Callable');
             }
         }
 
-        // Invoca o método com os parâmetros resolvidos
+        // Invokes the method or callable with the resolved parameters
         return $this->invokeMethod($reflector, $callable, $resolvedParameters);
     }
 }
