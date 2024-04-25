@@ -3,14 +3,16 @@
 namespace KaririCode\Container\Resolution\Resolvers;
 
 use KaririCode\Container\Contracts\BindingRegistry;
-use KaririCode\Container\Contracts\DependencyResolver;
-use KaririCode\Container\Exceptions\BindingResolutionException;
+use KaririCode\Container\Contracts\DependencyInjectionResolver;
+use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 
-class ConstructorParameterResolver
+final class ConstructorParameterResolver
 {
+    use ParameterResolverTrait;
+
     public function __construct(
         private BindingRegistry $bindingRegistry,
-        private DependencyResolver $dependencyResolver
+        private DependencyInjectionResolver $dependencyInjectionResolver
     ) {
     }
 
@@ -18,46 +20,39 @@ class ConstructorParameterResolver
         array $constructorParams,
         array $parameters
     ): array {
-        $resolved = [];
+        $resolvedParameters = [];
 
         foreach ($constructorParams as $param) {
             $paramName = $param->getName();
             $paramType = $param->getType();
 
-            if (array_key_exists($paramName, $parameters)) {
-                $resolved[] = $parameters[$paramName];
-                continue;
-            }
-
-
-            if ($paramType && !$paramType->isBuiltin()) {
-                $resolved[] = $this->resolveConcreteImplementation($paramType->getName());
+            if ($this->isParameterAvailable($paramName, $parameters)) {
+                $resolvedParameters[] = $parameters[$paramName];
+            } elseif ($this->isClassOrInterface($paramType)) {
+                $resolvedParameters[] = $this->resolveDependency($paramType->getName());
             } elseif ($param->isDefaultValueAvailable()) {
-                $resolved[] = $param->getDefaultValue();
+                $resolvedParameters[] = $param->getDefaultValue();
             } else {
-                throw BindingResolutionException::invalidParameter($paramName, 'Constructor');
+                throw DependencyInjectionResolverException::invalidParameter($paramName, 'Constructor');
             }
         }
 
-        return $resolved;
+        return $resolvedParameters;
     }
 
-    private function resolveConcreteImplementation(string $abstract): object
+
+    private function resolveDependency(string $abstract): object
     {
-        if (interface_exists($abstract)) {
+        if ($this->doesClassExist($abstract)) {
             $binding = $this->bindingRegistry->getBinding($abstract);
             if ($binding) {
                 $concrete = $binding['concrete'];
-                return $this->resolveConcreteImplementation($concrete);
-            } else {
-                throw BindingResolutionException::nonInstantiable($abstract);
+                return $this->resolveDependency($concrete);
             }
+
+            return $this->dependencyInjectionResolver->make($abstract);
         }
 
-        if (!class_exists($abstract)) {
-            throw BindingResolutionException::classDoesNotExist($abstract);
-        }
-
-        return $this->dependencyResolver->make($abstract);
+        throw DependencyInjectionResolverException::classDoesNotExist($abstract);
     }
 }

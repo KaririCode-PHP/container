@@ -5,7 +5,7 @@ namespace KaririCode\Container\Exceptions;
 use Exception;
 use KaririCode\Container\Contracts\Decorator;
 
-final class DecoratorResolutionException extends Exception
+final class DecoratorRegistryException extends Exception
 {
     public static function invalidDecorator(Decorator $decorator, string $abstract): self
     {

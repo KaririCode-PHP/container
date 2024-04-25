@@ -3,7 +3,7 @@
 namespace KaririCode\Container\Instances;
 
 use KaririCode\Container\Contracts\InstanceStore as InstanceStoreContract;
-use KaririCode\Container\Exceptions\BindingResolutionException;
+use KaririCode\Container\Exceptions\InstanceStoreException;
 
 final class InstanceStore implements InstanceStoreContract
 {
@@ -13,11 +13,11 @@ final class InstanceStore implements InstanceStoreContract
     public function instance(string $abstract, object $instance): void
     {
         if (empty($abstract)) {
-            throw BindingResolutionException::invalidAbstract($abstract);
+            throw InstanceStoreException::invalidAbstract($abstract);
         }
 
         if (isset($this->instances[$abstract])) {
-            throw BindingResolutionException::invalidAbstract("Instance [{$abstract}] already exists.");
+            throw InstanceStoreException::instanceAlreadyExists($abstract);
         }
 
         $this->instances[$abstract] = $instance;
@@ -26,7 +26,11 @@ final class InstanceStore implements InstanceStoreContract
     public function alias(string $abstract, string $alias): void
     {
         if (empty($abstract) || empty($alias)) {
-            throw BindingResolutionException::invalidAbstract("Invalid alias or abstract.");
+            throw InstanceStoreException::invalidAbstract($abstract);
+        }
+
+        if (isset($this->aliases[$alias])) {
+            throw InstanceStoreException::aliasAlreadyExists($alias);
         }
 
         $this->aliases[$alias] = $abstract;
@@ -35,7 +39,7 @@ final class InstanceStore implements InstanceStoreContract
     public function getInstance(string $abstract): ?object
     {
         if (empty($abstract)) {
-            throw BindingResolutionException::invalidAbstract("Invalid abstract.");
+            throw InstanceStoreException::invalidAbstract($abstract);
         }
 
         return $this->instances[$abstract] ?? null;
@@ -44,7 +48,7 @@ final class InstanceStore implements InstanceStoreContract
     public function getAlias(string $alias): ?string
     {
         if (empty($alias)) {
-            throw BindingResolutionException::invalidAbstract("Invalid alias.");
+            throw InstanceStoreException::invalidAlias($alias);
         }
 
         return $this->aliases[$alias] ?? null;

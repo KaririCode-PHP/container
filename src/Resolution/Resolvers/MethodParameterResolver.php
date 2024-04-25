@@ -2,42 +2,49 @@
 
 namespace KaririCode\Container\Resolution\Resolvers;
 
-use Closure;
-use KaririCode\Container\Contracts\DependencyResolver;
-use KaririCode\Container\Exceptions\BindingResolutionException;
+use KaririCode\Container\Exceptions\DependencyResolverException;
 use ReflectionFunction;
 use ReflectionMethod;
 
-class MethodParameterResolver
+final class MethodParameterResolver
 {
-    public function __construct(
-        private DependencyResolver $dependencyResolver
-    ) {
+    use ParameterResolverTrait;
+
+    private function invokeMethod(
+        ReflectionFunction|ReflectionMethod $reflector,
+        callable $callable,
+        array $resolvedParams
+    ): mixed {
+        if (is_array($callable)) {
+            return $reflector->invokeArgs($callable[0], $resolvedParams);
+        }
+
+        return $reflector->invokeArgs($resolvedParams);
     }
 
-    public function resolveCallable(callable $callable, array $parameters): mixed
-    {
-        $reflector = is_array($callable)
-            ? new ReflectionMethod($callable[0], $callable[1])
-            : new ReflectionFunction(Closure::fromCallable($callable));
-
+    // Resolve um callable e seus parâmetros
+    public function resolveCallable(
+        callable $callable,
+        array $providedParameters = []
+    ): mixed {
+        $reflector = $this->getCallableReflection($callable);
 
         $callableParams = $reflector->getParameters();
-        $resolvedParams = [];
+        $resolvedParameters = [];
 
         foreach ($callableParams as $param) {
             $paramName = $param->getName();
-            if (array_key_exists($paramName, $parameters)) {
-                $resolvedParams[] = $parameters[$paramName];
+
+            if ($this->isParameterAvailable($paramName, $providedParameters)) {
+                $resolvedParameters[] = $providedParameters[$paramName];
             } elseif ($param->isDefaultValueAvailable()) {
-                $resolvedParams[] = $param->getDefaultValue();
+                $resolvedParameters[] = $param->getDefaultValue();
             } else {
-                throw BindingResolutionException::invalidParameter($paramName, 'Callable');
+                throw DependencyResolverException::invalidParameter($paramName, 'Callable');
             }
         }
 
-        return is_array($callable)
-            ? $reflector->invokeArgs($callable[0], $resolvedParams)
-            : $reflector->invokeArgs($resolvedParams);
+        // Invoca o método com os parâmetros resolvidos
+        return $this->invokeMethod($reflector, $callable, $resolvedParameters);
     }
 }

@@ -4,7 +4,7 @@ namespace KaririCode\Container\Resolution\Decorators;
 
 use KaririCode\Container\Contracts\Decorator;
 use KaririCode\Container\Contracts\DecoratorRegistry as DecoratorRegistryContract;
-use KaririCode\Container\Exceptions\DecoratorResolutionException;
+use KaririCode\Container\Exceptions\DecoratorRegistryException;
 
 class DecoratorRegistry implements DecoratorRegistryContract
 {
@@ -32,7 +32,7 @@ class DecoratorRegistry implements DecoratorRegistryContract
             }
 
             if (!$decorator instanceof Decorator) {
-                throw DecoratorResolutionException::invalidDecorator($decorator, $abstract);
+                throw DecoratorRegistryException::invalidDecorator($decorator, $abstract);
             }
 
             $instance = $decorator->decorate($instance);

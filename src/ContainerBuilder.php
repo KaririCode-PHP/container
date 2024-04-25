@@ -5,7 +5,7 @@ namespace KaririCode\Container;
 use KaririCode\Container\Bindings\BindingRegistry;
 use KaririCode\Container\Instances\InstanceStore;
 use KaririCode\Container\Resolution\Decorators\DecoratorRegistry;
-use KaririCode\Container\Resolution\Resolvers\DependencyResolver;
+use KaririCode\Container\Resolution\Resolvers\DependencyInjectionResolver;
 
 final class ContainerBuilder
 {
@@ -14,13 +14,12 @@ final class ContainerBuilder
         $instanceStore = new InstanceStore();
         $bindingRegistry = new BindingRegistry();
         $decoratorRegistry = new DecoratorRegistry();
-        $dependencyResolver = new DependencyResolver(
+        $dependencyInjectionResolver = new DependencyInjectionResolver(
             $instanceStore,
             $bindingRegistry,
             $decoratorRegistry,
         );
 
-        return new Container($dependencyResolver);
-
+        return new Container($dependencyInjectionResolver);
     }
 }

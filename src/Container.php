@@ -6,7 +6,7 @@ use KaririCode\Container\Contracts\Container as ContainerContract;
 use KaririCode\Container\Contracts\Decorator;
 use KaririCode\Container\Contracts\InstanceStore;
 use KaririCode\Container\Contracts\BindingRegistry;
-use KaririCode\Container\Contracts\DependencyResolver;
+use KaririCode\Container\Contracts\DependencyInjectionResolver;
 
 final class Container implements ContainerContract
 {
@@ -14,10 +14,10 @@ final class Container implements ContainerContract
     public readonly BindingRegistry $binding;
 
     public function __construct(
-        private DependencyResolver $dependencyResolver
+        private DependencyInjectionResolver $dependencyInjectionResolver
     ) {
-        $this->instanceStore = $dependencyResolver->getInstanceStore();
-        $this->binding = $dependencyResolver->getBindingRegistry();
+        $this->instanceStore = $dependencyInjectionResolver->getInstanceStore();
+        $this->binding = $dependencyInjectionResolver->getBindingRegistry();
     }
 
     public function bind(
@@ -39,7 +39,7 @@ final class Container implements ContainerContract
         $this->binding->singleton($abstract, $concrete);
         $this->instanceStore->instance(
             $abstract,
-            $this->dependencyResolver->make($abstract)
+            $this->dependencyInjectionResolver->make($abstract)
         );
     }
 
@@ -47,21 +47,21 @@ final class Container implements ContainerContract
         string|callable $abstract,
         array $parameters = []
     ): object {
-        return $this->dependencyResolver->make($abstract, $parameters);
+        return $this->dependencyInjectionResolver->make($abstract, $parameters);
     }
 
     public function call(
         callable $callable,
         array $parameters = []
     ): mixed {
-        return $this->dependencyResolver->call($callable, $parameters);
+        return $this->dependencyInjectionResolver->call($callable, $parameters);
     }
 
     public function decorate(
         string $abstract,
         Decorator|string $decorator
     ): void {
-        $this->dependencyResolver->getDecoratorRegistry()->registerDecorator(
+        $this->dependencyInjectionResolver->getDecoratorRegistry()->registerDecorator(
             $abstract,
             $decorator
         );
