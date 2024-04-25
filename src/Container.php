@@ -27,14 +27,7 @@ use KaririCode\Container\Contracts\DependencyInjectionResolver;
  */
 final class Container implements ContainerContract
 {
-    /*
-     * @var InstanceStore The instance store for the container.
-     */
     public readonly InstanceStore $instanceStore;
-
-    /*
-     * @var BindingRegistry The binding registry for the container.
-     */
     public readonly BindingRegistry $binding;
 
     /*
@@ -124,7 +117,6 @@ final class Container implements ContainerContract
             $decorator
         );
     }
-
 
     /*
      * Registers an alias for the given abstract.

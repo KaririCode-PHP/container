@@ -35,7 +35,6 @@ final class MethodParameterResolver
      *
      * @return mixed The return value of the callable.
      */
-
     private function invokeMethod(
         ReflectionFunction|ReflectionMethod $reflector,
         callable $callable,

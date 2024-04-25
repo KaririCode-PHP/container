@@ -26,26 +26,13 @@ use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 final class ConstructorParameterResolver
 {
     use ParameterResolverTrait;
-    /*
-     * @param BindingRegistry $bindingRegistry The BindingRegistry instance.
-     * @param DependencyResolver $dependencyResolver The DependencyResolver instance.
-     */
+
     public function __construct(
         private BindingRegistry $bindingRegistry,
         private DependencyInjectionResolver $dependencyInjectionResolver
     ) {
     }
 
-    /*
-     * Resolves the constructor parameters for the given parameters and provided parameters.
-     *
-     * @param array $constructorParams The constructor parameters to be resolved.
-     * @param array $parameters The provided parameters.
-     *
-     * @return array The resolved parameters.
-     *
-     * @throws DependencyResolverException If an invalid parameter is encountered.
-     */
     public function resolveConstructorParameters(
         array $constructorParams,
         array $parameters
@@ -71,15 +58,6 @@ final class ConstructorParameterResolver
     }
 
 
-    /*
-     * Resolves the dependency for the given abstract.
-     *
-     * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
-     *
-     * @return object The resolved dependency.
-     *
-     * @throws DependencyResolverException If the class does not exist or there is an error resolving the dependency.
-     */
     private function resolveDependency(string $abstract): object
     {
         if ($this->doesClassExist($abstract)) {

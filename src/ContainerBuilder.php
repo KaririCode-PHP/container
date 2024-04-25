@@ -24,11 +24,6 @@ use KaririCode\Container\Resolution\Resolvers\DependencyInjectionResolver;
  */
 final class ContainerBuilder
 {
-    /*
-     * Creates a new instance of the Container.
-     *
-     * @return Container The created Container instance.
-     */
     public static function create(): Container
     {
         $instanceStore = new InstanceStore();

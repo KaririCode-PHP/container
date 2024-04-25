@@ -23,24 +23,9 @@ use KaririCode\Container\Exceptions\InstanceStoreException;
  */
 final class InstanceStore implements InstanceStoreContract
 {
-    /*
-     * @var array An associative array of abstracts and their instances.
-     */
     private array $instances = [];
-
-    /*
-     * @var array An associative array of aliases and their abstracts.
-     */
     private array $aliases = [];
 
-    /*
-     * Stores an instance for the given abstract.
-     *
-     * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
-     * @param object $instance The instance to be stored.
-     *
-     * @throws InstanceStoreException If the abstract is empty or an instance already exists for the abstract.
-     */
     public function instance(string $abstract, object $instance): void
     {
         if (empty($abstract)) {
@@ -111,22 +96,11 @@ final class InstanceStore implements InstanceStoreContract
         return $this->aliases[$alias] ?? null;
     }
 
-    /*
-     * Retrieves all stored instances.
-     *
-     * @return array An associative array of abstracts and their instances.
-     */
-
     public function getInstances(): array
     {
         return $this->instances;
     }
 
-    /*
-     * Retrieves all registered aliases.
-     *
-     * @return array An associative array of aliases and their abstracts.
-     */
     public function getAliases(): array
     {
         return $this->aliases;

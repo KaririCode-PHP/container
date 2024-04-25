@@ -24,9 +24,6 @@ use KaririCode\Container\Exceptions\DecoratorRegistryException;
  */
 class DecoratorRegistry implements DecoratorRegistryContract
 {
-    /*
-     * @var array An associative array of abstracts and their registered decorators.
-     */
     private array $registeredDecorators = [];
 
 

@@ -27,18 +27,8 @@ use ReflectionClass;
  */
 class DependencyInjectionResolver implements DependencyInjectionResolverContract
 {
-    /*
-     * @var MethodParameterResolver The MethodParameterResolver instance.
-     */
     private MethodParameterResolver $methodParameterResolver;
 
-    /*
-     * DependencyInjectionResolver constructor.
-     *
-     * @param InstanceStore $instanceStore The InstanceStore instance.
-     * @param BindingRegistry $bindingRegistry The BindingRegistry instance.
-     * @param DecoratorRegistry $decoratorRegistry The DecoratorRegistry instance.
-     */
     public function __construct(
         private InstanceStore $instanceStore,
         private BindingRegistry $bindingRegistry,
@@ -67,28 +57,11 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return $this->resolveBinding($abstract, $parameters);
     }
 
-
-    /*
-     * Resolves the alias for the given abstract.
-     *
-     * @param string|callable $abstract The abstract identifier (e.g., interface or abstract class name).
-     *
-     * @return string The resolved alias or the original abstract if no alias exists.
-     */
     private function resolveAlias(string $abstract): string
     {
         return $this->instanceStore->getAlias($abstract) ?? $abstract;
     }
 
-
-    /*
-     * Resolves the binding for the given abstract and parameters.
-     *
-     * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
-     * @param array $parameters An array of parameters to pass to the concrete implementation's constructor.
-     *
-     * @return object The resolved instance.
-     */
     private function resolveBinding(string $abstract, array $parameters): object
     {
         $binding = $this->bindingRegistry->getBinding($abstract);
@@ -104,14 +77,6 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return $this->resolveConcrete($abstract, $parameters);
     }
 
-
-    /*
-     * Resolves the concrete implementation or callable and returns the instance.
-     *
-     * @param string|callable $concrete The concrete implementation or a callable that returns the instance.
-     * @param array $parameters An array of parameters to pass to the concrete implementation's constructor.
-     * @return object The resolved instance.
-     */
     private function resolveConcrete(string|callable $concrete, array $parameters): object
     {
         if (is_callable($concrete)) {
@@ -149,14 +114,6 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return new ReflectionClass($concrete);
     }
 
-    /*
-     * Resolves the constructor parameters for the given parameters and provided parameters.
-     *
-     * @param array $constructorParams The constructor parameters to be resolved.
-     * @param array $parameters The provided parameters.
-     *
-     * @return array The resolved parameters.
-     */
     private function resolveConstructorParameters(array $constructorParams, array $parameters): array
     {
         $resolver = new ConstructorParameterResolver(
@@ -179,31 +136,16 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return $this->methodParameterResolver->resolveCallable($callable, $parameters);
     }
 
-    /*
-     * Retrieves the InstanceStore instance.
-     *
-     * @return InstanceStore The InstanceStore instance.
-     */
     public function getInstanceStore(): InstanceStore
     {
         return $this->instanceStore;
     }
 
-    /*
-     * Retrieves the BindingRegistry instance.
-     *
-     * @return BindingRegistry The BindingRegistry instance.
-     */
     public function getBindingRegistry(): BindingRegistry
     {
         return $this->bindingRegistry;
     }
 
-    /*
-     * Retrieves the DecoratorRegistry instance.
-     *
-     * @return DecoratorRegistry The DecoratorRegistry instance.
-     */
     public function getDecoratorRegistry(): DecoratorRegistry
     {
         return $this->decoratorRegistry;

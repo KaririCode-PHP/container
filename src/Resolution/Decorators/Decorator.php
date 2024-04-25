@@ -22,9 +22,6 @@ use KaririCode\Container\Contracts\Decorator as DecoratorContract;
  */
 abstract class Decorator implements DecoratorContract
 {
-    /*
-     * @var object The decorated object.
-     */
     protected object $component;
 
     /*
