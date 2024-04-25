@@ -23,6 +23,8 @@ use KaririCode\Container\Exceptions\BindingRegistryException;
  */
 final class BindingRegistry implements BindingRegistryContract
 {
+    use BindingValidationTrait;
+
     private array $bindings = [];
     private array $singletons = [];
 
@@ -39,21 +41,6 @@ final class BindingRegistry implements BindingRegistryContract
     {
         if (empty($abstract)) {
             throw BindingRegistryException::invalidAbstract($abstract);
-        }
-    }
-
-    private function ensureConcreteIsInstantiable(string|callable|null $concrete): void
-    {
-        if (is_null($concrete)) {
-            return;
-        }
-
-        if (is_string($concrete) && !class_exists($concrete) && !interface_exists($concrete)) {
-            throw BindingRegistryException::nonInstantiable($concrete);
-        }
-
-        if (is_callable($concrete) && is_object($concrete) && !method_exists($concrete, '__invoke')) {
-            throw BindingRegistryException::nonInstantiable($concrete);
         }
     }
 

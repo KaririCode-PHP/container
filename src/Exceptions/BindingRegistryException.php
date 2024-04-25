@@ -39,9 +39,18 @@ final class BindingRegistryException extends Exception
      *
      * @return self
      */
-    public static function nonInstantiable(string|callable $target): self
+    public static function nonInstantiable(string $target): self
     {
-        $class = is_object($target) ? get_class($target) : $target;
-        return new self("The target [{$class}] cannot be instantiated.");
+        return new self("The target [{$target}] cannot be instantiated.");
+    }
+
+    public static function invalidCallable(): self
+    {
+        return new self("Invalid callable type");
+    }
+
+    public static function unresolvableType(string $type): self
+    {
+        return new self("Cannot resolve or instantiate class/interface: " . $type);
     }
 }

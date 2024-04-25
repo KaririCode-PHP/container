@@ -10,4 +10,5 @@ parameters:
         - tests/main.php
         - tests/main2.php
         - tests/main3.php
+        - tests/main4.php
     

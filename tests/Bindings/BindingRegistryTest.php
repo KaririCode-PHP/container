@@ -64,7 +64,7 @@ final class BindingRegistryTest extends TestCase
     public function testThrowsExceptionWhenBindingNonInstantiableTarget(): void
     {
         $this->expectException(BindingRegistryException::class);
-        $this->expectExceptionMessage("The target [NonInvokable] cannot be instantiated.");
+        $this->expectExceptionMessage("Cannot resolve or instantiate class/interface: NonInvokable");
 
         $this->bindingRegistry->bind(LoggerServiceContract::class, "NonInvokable");
     }
@@ -116,6 +116,14 @@ final class BindingRegistryTest extends TestCase
         $this->assertArrayHasKey(DatabaseServiceContract::class, $bindings);
     }
 
+    public function testThrowsExceptionWhenGettingSingletonWithInvalidAbstract(): void
+    {
+        $this->expectException(BindingRegistryException::class);
+        $this->expectExceptionMessage("Invalid abstract name: ''.");
+
+        $this->bindingRegistry->getSingleton('');
+    }
+
     public function testCanGetSingletons(): void
     {
         $this->bindingRegistry->singleton(LoggerServiceContract::class, LoggerService::class);
@@ -125,5 +133,25 @@ final class BindingRegistryTest extends TestCase
 
         $this->assertArrayHasKey(LoggerServiceContract::class, $singletons);
         $this->assertArrayHasKey(DatabaseServiceContract::class, $singletons);
+    }
+
+    public function testThrowsExceptionWhenCallableHasNonInstantiableParameterType(): void
+    {
+        $this->expectException(BindingRegistryException::class);
+
+        $callable = function (NonInstantiableClass $param) {};
+
+        // Tentamos fazer o bind com a função anônima
+        $this->bindingRegistry->bind('example', $callable);
+    }
+
+    private function resetBindings(): void
+    {
+        $this->bindingRegistry = new BindingRegistry();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->resetBindings();
     }
 }
