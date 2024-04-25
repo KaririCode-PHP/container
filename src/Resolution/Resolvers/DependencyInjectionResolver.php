@@ -18,7 +18,6 @@ use KaririCode\Container\Contracts\DependencyInjectionResolver as DependencyInje
 use KaririCode\Container\Contracts\InstanceStore;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use ReflectionClass;
-use ReflectionException;
 
 /*
  * Class DependencyInjectionResolver
@@ -72,7 +71,7 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
     /*
      * Resolves the alias for the given abstract.
      *
-     * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
+     * @param string|callable $abstract The abstract identifier (e.g., interface or abstract class name).
      *
      * @return string The resolved alias or the original abstract if no alias exists.
      */
@@ -143,11 +142,11 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
      */
     private function getReflectionClass(string $concrete): ReflectionClass
     {
-        try {
-            return new ReflectionClass($concrete);
-        } catch (ReflectionException $e) {
-            throw DependencyInjectionResolverException::reflectionError($concrete, $e);
+        if (!class_exists($concrete)) {
+            throw DependencyInjectionResolverException::classDoesNotExist($concrete);
         }
+
+        return new ReflectionClass($concrete);
     }
 
     /*

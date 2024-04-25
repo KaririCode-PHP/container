@@ -28,7 +28,7 @@ final class DecoratorRegistryException extends Exception
      * @param string $abstract The abstract identifier for which the decorator is invalid.
      * @return self
      */
-    public static function invalidDecorator(Decorator $decorator, string $abstract): self
+    public static function invalidDecorator(string|Decorator $decorator, string $abstract): self
     {
         $decoratorClass = is_object($decorator) ? get_class($decorator) : $decorator;
         return new self("Invalid decorator [$decoratorClass] for type [$abstract]");

@@ -93,8 +93,7 @@ final class Container implements ContainerContract
      * @param array $parameters An array of parameters to pass to the concrete implementation's constructor.
      * @return object The resolved instance.
      */
-
-    public function make(string|callable $abstract, array $parameters = []): object
+    public function make(string $abstract, array $parameters = []): object
     {
         return $this->dependencyInjectionResolver->make($abstract, $parameters);
     }

@@ -41,12 +41,12 @@ interface Container
     /*
      * Resolves the dependency for the given abstract and returns the instance.
      *
-     * @param string|callable $abstract The abstract identifier (e.g., interface or abstract class name) or a callable.
+     * @param string $abstract The abstract identifier (e.g., interface or abstract class name) or a callable.
      * @param array $parameters An array of parameters to pass to the concrete implementation's constructor.
      *
      * @return object The resolved instance.
      */
-    public function make(string|callable $abstract, array $parameters = []): object;
+    public function make(string $abstract, array $parameters = []): object;
 
     /*
      * Calls a callable with the resolved dependencies.
