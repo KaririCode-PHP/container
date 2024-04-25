@@ -57,24 +57,23 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return $this->resolveBinding($abstract, $parameters);
     }
 
-    private function resolveAlias(string $abstract): string
-    {
-        return $this->instanceStore->getAlias($abstract) ?? $abstract;
-    }
-
     private function resolveBinding(string $abstract, array $parameters): object
     {
+
         $binding = $this->bindingRegistry->getBinding($abstract);
 
-        if ($binding) {
-            $concrete = $binding['concrete'];
-            $bindingParameters = $binding['parameters'] ?? [];
-            $allParameters = array_merge($bindingParameters, $parameters);
+        $concrete = $binding['concrete'] ?? $abstract;
+        $bindingParameters = $binding['parameters'] ?? [];
 
-            return $this->resolveConcrete($concrete, $allParameters);
+        $allParameters = array_merge($bindingParameters, $parameters);
+
+        $object = $this->resolveConcrete($concrete, $allParameters);
+
+        if ($this->bindingRegistry->getSingleton($abstract)) {
+            $this->instanceStore->instance($abstract, $object);
         }
 
-        return $this->resolveConcrete($abstract, $parameters);
+        return $object;
     }
 
     private function resolveConcrete(string|callable $concrete, array $parameters): object
@@ -95,6 +94,10 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return $this->decoratorRegistry->applyDecorators($concrete, $object);
     }
 
+    private function resolveAlias(string $abstract): string
+    {
+        return $this->instanceStore->getAlias($abstract) ?? $abstract;
+    }
 
     /*
      * Retrieves the ReflectionClass instance for the given concrete implementation.

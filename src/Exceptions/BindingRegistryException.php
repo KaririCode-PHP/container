@@ -39,8 +39,9 @@ final class BindingRegistryException extends Exception
      *
      * @return self
      */
-    public static function nonInstantiable(string $target): self
+    public static function nonInstantiable(string|callable $target): self
     {
-        return new self("The target [{$target}] cannot be instantiated.");
+        $class = is_object($target) ? get_class($target) : $target;
+        return new self("The target [{$class}] cannot be instantiated.");
     }
 }

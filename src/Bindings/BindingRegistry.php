@@ -28,19 +28,33 @@ final class BindingRegistry implements BindingRegistryContract
 
     public function bind(string $abstract, string|callable|null $concrete = null, array $parameters = []): void
     {
+
+        $this->ensureAbstractIsValid($abstract);
+        $this->ensureConcreteIsInstantiable($concrete);
+
+        $this->bindings[$abstract] = compact('concrete', 'parameters');
+    }
+
+    private function ensureAbstractIsValid(string $abstract): void
+    {
         if (empty($abstract)) {
             throw BindingRegistryException::invalidAbstract($abstract);
         }
+    }
 
-        $concrete = $concrete ?? $abstract;
-
-        if (is_callable($concrete)) {
-            if (is_object($concrete) && method_exists($concrete, '__invoke') === false) {
-                throw BindingRegistryException::nonInstantiable($abstract);
-            }
+    private function ensureConcreteIsInstantiable(string|callable|null $concrete): void
+    {
+        if (is_null($concrete)) {
+            return;
         }
 
-        $this->bindings[$abstract] = compact('concrete', 'parameters');
+        if (is_string($concrete) && !class_exists($concrete) && !interface_exists($concrete)) {
+            throw BindingRegistryException::nonInstantiable($concrete);
+        }
+
+        if (is_callable($concrete) && is_object($concrete) && !method_exists($concrete, '__invoke')) {
+            throw BindingRegistryException::nonInstantiable($concrete);
+        }
     }
 
     public function singleton(string $abstract, string|callable|null $concrete = null): void
@@ -60,6 +74,15 @@ final class BindingRegistry implements BindingRegistryContract
         }
 
         return $this->bindings[$abstract] ?? null;
+    }
+
+    public function getSingleton(string $abstract): ?string
+    {
+        if (empty($abstract)) {
+            throw BindingRegistryException::invalidAbstract($abstract);
+        }
+
+        return $this->singletons[$abstract] ?? null;
     }
 
     public function getBindings(): array

@@ -1,0 +1,11 @@
+<?php
+
+namespace KaririCode\Container\Tests\Example\Services\Contracts;
+
+interface DatabaseService
+{
+    public function query(string $sql): array;
+    public function insert(string $table, array $data): bool;
+    public function update(string $table, array $data, string $condition): bool;
+    public function delete(string $table, string $condition): bool;
+}
