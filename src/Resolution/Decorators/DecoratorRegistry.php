@@ -15,6 +15,7 @@ namespace KaririCode\Container\Resolution\Decorators;
 use KaririCode\Container\Contracts\Decorator;
 use KaririCode\Container\Contracts\DecoratorRegistry as DecoratorRegistryContract;
 use KaririCode\Container\Exceptions\DecoratorRegistryException;
+use KaririCode\Container\Helpers\ClassValidatorTrait;
 
 /*
  * Class DecoratorRegistry
@@ -24,8 +25,9 @@ use KaririCode\Container\Exceptions\DecoratorRegistryException;
  */
 class DecoratorRegistry implements DecoratorRegistryContract
 {
-    private array $registeredDecorators = [];
+    use ClassValidatorTrait;
 
+    private array $registeredDecorators = [];
 
     /*
      * Registers a decorator for the given abstract.
@@ -36,13 +38,15 @@ class DecoratorRegistry implements DecoratorRegistryContract
 
     public function registerDecorator(string $abstract, string|Decorator $decorator): void
     {
+        $this->ensureAbstractIsValid($abstract);
+        $this->ensureDecoratorIsValid($decorator, $abstract);
+
         if (!isset($this->registeredDecorators[$abstract])) {
             $this->registeredDecorators[$abstract] = [];
         }
 
         $this->registeredDecorators[$abstract][] = $decorator;
     }
-
 
     /*
      * Applies the registered decorators to the given instance.
@@ -59,17 +63,31 @@ class DecoratorRegistry implements DecoratorRegistryContract
         }
 
         foreach ($this->registeredDecorators[$abstract] as $decorator) {
-            if (is_string($decorator)) {
+            if ($this->isClassReferenceValid($decorator)) {
                 $decorator = new $decorator();
-            }
-
-            if (!$decorator instanceof Decorator) {
-                throw DecoratorRegistryException::invalidDecorator($decorator, $abstract);
             }
 
             $instance = $decorator->decorate($instance);
         }
 
         return $instance;
+    }
+
+    private function ensureAbstractIsValid(string $abstract): void
+    {
+        if (empty($abstract)) {
+            throw DecoratorRegistryException::invalidAbstract($abstract);
+        }
+    }
+
+    private function ensureDecoratorIsValid(string|Decorator $decorator, string $abstract): void
+    {
+        if (!$this->isClassReferenceValid($decorator)) {
+            throw DecoratorRegistryException::classDoesNotExist($decorator, $abstract);
+        }
+
+        if (!$this->isSubclassOfClass($decorator, Decorator::class)) {
+            throw DecoratorRegistryException::invalidDecorator($decorator, $abstract);
+        }
     }
 }

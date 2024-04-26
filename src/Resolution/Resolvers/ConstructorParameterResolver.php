@@ -16,6 +16,7 @@ namespace KaririCode\Container\Resolution\Resolvers;
 use KaririCode\Container\Contracts\BindingRegistry;
 use KaririCode\Container\Contracts\DependencyInjectionResolver;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
+use KaririCode\Container\Helpers\ParameterResolverTrait;
 
 /*
  * Class ConstructorParameterResolver
