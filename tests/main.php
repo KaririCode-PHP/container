@@ -1,5 +1,7 @@
 <?php
 
+namespace KaririCode\Container\Tests;
+
 use KaririCode\Container\ContainerBuilder;
 use KaririCode\Container\Resolution\Decorators\Decorator;
 

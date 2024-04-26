@@ -22,6 +22,18 @@ use KaririCode\Container\Contracts\Decorator;
 final class DecoratorRegistryException extends Exception
 {
     /*
+     * Creates a new BindingRegistryException instance with a message indicating an invalid abstract.
+     *
+     * @param string $abstract The invalid abstract identifier.
+     *
+     * @return self
+     */
+    public static function invalidAbstract(string $abstract): self
+    {
+        return new self("Invalid abstract name: '{$abstract}'.");
+    }
+
+    /*
      * Creates a new DecoratorRegistryException instance with a message indicating an invalid decorator.
      *
      * @param Decorator $decorator The invalid decorator instance.
@@ -32,5 +44,17 @@ final class DecoratorRegistryException extends Exception
     {
         $decoratorClass = is_object($decorator) ? get_class($decorator) : $decorator;
         return new self("Invalid decorator [$decoratorClass] for type [$abstract]");
+    }
+
+    /*
+     * Creates a new DecoratorRegistryException instance with a message indicating a non-existent class.
+     *
+     * @param string $class The non-existent class name.
+     *
+     * @return self
+     */
+    public static function classDoesNotExist(string $class): self
+    {
+        return new self("The class [{$class}] does not exist.");
     }
 }

@@ -110,7 +110,7 @@ final class Container implements ContainerContract
      * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
      * @param Decorator|string $decorator The decorator instance or the class name of the decorator.
      */
-    public function decorate(string $abstract, Decorator|string $decorator): void
+    public function decorate(string $abstract, string|Decorator $decorator): void
     {
         $this->dependencyInjectionResolver->getDecoratorRegistry()->registerDecorator(
             $abstract,
