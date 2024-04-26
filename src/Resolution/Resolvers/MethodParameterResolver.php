@@ -44,7 +44,7 @@ final class MethodParameterResolver
                 $resolvedParameters[] = $providedParameters[$paramName];
             } elseif ($param->isDefaultValueAvailable()) {
                 $resolvedParameters[] = $param->getDefaultValue();
-            } elseif ($paramType && !$paramType->isBuiltin()) {
+            } elseif ($this->isClassType($paramType)) {
                 $className = $paramType->getName();
                 $resolvedParameters[] = new $className();
             } else {

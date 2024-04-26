@@ -16,8 +16,7 @@ use KaririCode\Container\Bindings\BindingRegistry;
 use KaririCode\Container\Contracts\DecoratorRegistry;
 use KaririCode\Container\Contracts\DependencyInjectionResolver as DependencyInjectionResolverContract;
 use KaririCode\Container\Contracts\InstanceStore;
-use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
-use ReflectionClass;
+use KaririCode\Container\Helpers\ReflectionUtilsTrait;
 
 /*
  * Class DependencyInjectionResolver
@@ -27,6 +26,8 @@ use ReflectionClass;
  */
 class DependencyInjectionResolver implements DependencyInjectionResolverContract
 {
+    use ReflectionUtilsTrait;
+
     private MethodParameterResolver $methodParameterResolver;
 
     public function __construct(
@@ -37,14 +38,11 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         $this->methodParameterResolver = new MethodParameterResolver();
     }
 
-    /*
-     * Resolves the dependency for the given abstract and returns the instance.
-     *
-     * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
-     * @param array $parameters An array of parameters to pass to the concrete implementation's constructor.
-     *
-     * @return object The resolved instance.
-     */
+    public function call(callable $callable, array $parameters = []): mixed
+    {
+        return $this->methodParameterResolver->resolveCallable($callable, $parameters);
+    }
+
     public function make(string $abstract, array $parameters = []): object
     {
         $abstract = $this->resolveAlias($abstract);
@@ -99,24 +97,6 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return $this->instanceStore->getAlias($abstract) ?? $abstract;
     }
 
-    /*
-     * Retrieves the ReflectionClass instance for the given concrete implementation.
-     *
-     * @param string $concrete The concrete implementation class name.
-     *
-     * @return ReflectionClass The ReflectionClass instance.
-     *
-     * @throws DependencyResolverException If there is an error retrieving the ReflectionClass instance.
-     */
-    private function getReflectionClass(string $concrete): ReflectionClass
-    {
-        if (!class_exists($concrete)) {
-            throw DependencyInjectionResolverException::classDoesNotExist($concrete);
-        }
-
-        return new ReflectionClass($concrete);
-    }
-
     private function resolveConstructorParameters(array $constructorParams, array $parameters): array
     {
         $resolver = new ConstructorParameterResolver(
@@ -124,19 +104,6 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
             $this
         );
         return $resolver->resolveConstructorParameters($constructorParams, $parameters);
-    }
-
-    /*
-     * Calls a callable with the resolved dependencies.
-     *
-     * @param callable $callable The callable to be invoked.
-     * @param array $parameters An array of parameters to pass to the callable.
-     *
-     * @return mixed The return value of the callable.
-     */
-    public function call(callable $callable, array $parameters = []): mixed
-    {
-        return $this->methodParameterResolver->resolveCallable($callable, $parameters);
     }
 
     public function getInstanceStore(): InstanceStore
