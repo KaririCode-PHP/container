@@ -21,6 +21,12 @@ use ReflectionException;
  */
 final class DependencyInjectionResolverException extends Exception
 {
+    public static function invalidCallableStructure(string $context, callable $callable): self
+    {
+        $callableDescription = is_array($callable) ? json_encode($callable) : gettype($callable);
+        return new self("Invalid callable structure in $context. Given callable: $callableDescription");
+    }
+
     /*
      * Creates a new DependencyResolverException instance with a message indicating a non-existent class.
      *

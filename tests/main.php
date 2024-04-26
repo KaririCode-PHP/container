@@ -145,10 +145,10 @@ $result = $container->call([$calculator, 'add'], ['a' => 5, 'b' => 3]);
 echo "O resultado da soma é: $result\n";
 
 // Demonstrando getInstances(), getAliases(), getBindings() e getSingletons()
-$instances = $container->instanceStore->getInstances();
-$aliases = $container->instanceStore->getAliases();
-$bindings = $container->binding->getBindings();
-$singletons = $container->binding->getSingletons();
+// $instances = $container->instanceStore->getInstances();
+// $aliases = $container->instanceStore->getAliases();
+// $bindings = $container->binding->getBindings();
+// $singletons = $container->binding->getSingletons();
 
 // echo "Instâncias:\n";
 // print_r($instances);
