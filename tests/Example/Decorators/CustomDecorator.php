@@ -3,7 +3,6 @@
 namespace KaririCode\Container\Tests\Example\Decorators;
 
 use KaririCode\Container\Resolution\Decorators\Decorator;
-use KaririCode\Container\Tests\Example\Services\Contracts\LoggerService;
 
 final class CustomDecorator extends Decorator
 {

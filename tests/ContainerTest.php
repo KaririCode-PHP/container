@@ -54,31 +54,35 @@ final class ContainerTest extends TestCase
         $this->assertInstanceOf(DatabaseService::class, $resolved);
     }
 
+    public function testCall(): void
+    {
+        $this->container->call(function (LoggerService $logger) {
+            return $logger->log('Test');
+        });
 
-    // public function testCall(): void
-    // {
-    //     $result = $this->container->call(function (LoggerService $logger) {
-    //         return $logger->log('Test');
-    //     });
-    //     $this->assertEquals('Log: Test', $result);
-    // }
+        $this->expectOutputString("[info] Test\n");
 
-    // public function testDecorate(): void
-    // {
-    //     $this->container->bind(UserService::class, UserService::class);
-    //     $this->container->decorate(UserService::class, new CustomDecorator());
+    }
 
-    //     $userService = $this->container->make(UserService::class);
-    //     $this->assertTrue(isset($userService->decorated), "UserService should be decorated and have 'decorated' property set.");
-    // }
+    public function testDecorate(): void
+    {
+        $this->container->decorate(LoggerService::class, CustomDecorator::class);
 
-    // public function testAlias(): void
-    // {
-    //     $this->container->alias(LoggerServiceContract::class, 'logger');
-    //     $resolvedOriginal = $this->container->make(LoggerServiceContract::class);
-    //     $resolvedAlias = $this->container->make('logger');
-    //     $this->assertSame($resolvedOriginal, $resolvedAlias, "Alias should reference the same LoggerService instance.");
-    // }
+        $decoratedLogger = $this->container->make(LoggerService::class);
+
+        $this->assertInstanceOf(CustomDecorator::class, $decoratedLogger);
+        $this->expectOutputString("Custom: [info] Test Log\n");
+        $decoratedLogger->log("Test Log");
+    }
+
+    public function testAlias(): void
+    {
+
+        $this->container->alias(DatabaseService::class, 'DBAlias');
+        $retrievedAbstract = $this->container->instanceStore->getAlias('DBAlias');
+
+        $this->assertEquals(DatabaseService::class, $retrievedAbstract);
+    }
 
     private function resetContainer(): void
     {
