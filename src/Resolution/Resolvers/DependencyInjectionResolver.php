@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Resolution\Resolvers;
 
-use KaririCode\Container\Bindings\BindingRegistry;
+use KaririCode\Container\Contracts\BindingRegistry;
 use KaririCode\Container\Contracts\DecoratorRegistry;
 use KaririCode\Container\Contracts\DependencyInjectionResolver as DependencyInjectionResolverContract;
 use KaririCode\Container\Contracts\InstanceStore;

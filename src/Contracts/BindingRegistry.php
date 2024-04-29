@@ -48,6 +48,14 @@ interface BindingRegistry
     public function getBinding(string $abstract): ?array;
 
     /*
+     * Retrieves the singleton definition for the given abstract.
+     *
+     * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
+     *
+     * @return string|null The singlton definition, or null if the abstract is not bound.
+     */
+    public function getSingleton(string $abstract): ?string;
+    /*
      * Retrieves all registered bindings.
      *
      * @return array An associative array of abstracts and their binding definitions.
