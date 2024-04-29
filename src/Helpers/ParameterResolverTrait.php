@@ -20,8 +20,6 @@ namespace KaririCode\Container\Helpers;
  */
 trait ParameterResolverTrait
 {
-    use ReflectionUtilsTrait;
-
     private function isParameterAvailable(string $paramName, array $parameters): bool
     {
         return array_key_exists($paramName, $parameters);
