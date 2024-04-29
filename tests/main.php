@@ -69,14 +69,17 @@ $container->bind(LoggerInterface::class, ConsoleLogger::class);
 
 // Criando uma instância para injeção de interface
 $application = $container->make(Application::class);
-$application->execute(); // Deve mostrar "Logging to console: Application is running"
+$application->execute();
 
+$container->instanceStore->instance(Notification::class, new SMSSender());
 
-// $container->instanceStore->instance(Notification::class, new SMSSender());
-// $command = $container->make(Command::class);
+$container->bind(Notification::class, SMSSender::class);
+$nofiticator = $container->make(Notification::class);
 
-// $container->bind(Command::class, null, ['notifitor' => $container->make(Notification::class)]);
-// $container->call($command);
+$command = $container->make(Command::class);
+
+$container->bind(Command::class, null, ['notifitor' => $nofiticator]);
+$container->call($command);
 
 
 // Demonstrando Singleton
@@ -145,19 +148,19 @@ $result = $container->call([$calculator, 'add'], ['a' => 5, 'b' => 3]);
 echo "O resultado da soma é: $result\n";
 
 // Demonstrando getInstances(), getAliases(), getBindings() e getSingletons()
-// $instances = $container->instanceStore->getInstances();
-// $aliases = $container->instanceStore->getAliases();
-// $bindings = $container->binding->getBindings();
-// $singletons = $container->binding->getSingletons();
+$instances = $container->instanceStore->getInstances();
+$aliases = $container->instanceStore->getAliases();
+$bindings = $container->binding->getBindings();
+$singletons = $container->binding->getSingletons();
 
-// echo "Instâncias:\n";
-// print_r($instances);
+echo "Instâncias:\n";
+print_r($instances);
 
-// echo "\nAliases:\n";
-// print_r($aliases);
+echo "\nAliases:\n";
+print_r($aliases);
 
-// echo "\nBindings:\n";
-// print_r($bindings);
+echo "\nBindings:\n";
+print_r($bindings);
 
-// echo "\nSingletons:\n";
-// print_r($singletons);
+echo "\nSingletons:\n";
+print_r($singletons);

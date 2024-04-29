@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Helpers;
 
+use Closure;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use ReflectionClass;
 use ReflectionFunction;
@@ -28,7 +29,7 @@ trait ReflectionUtilsTrait
             return new ReflectionMethod($callable[0], $callable[1]);
         }
 
-        return new ReflectionFunction(\Closure::fromCallable($callable));
+        return new ReflectionFunction(Closure::fromCallable($callable));
     }
 
 

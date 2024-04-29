@@ -35,7 +35,7 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         private BindingRegistry $bindingRegistry,
         private DecoratorRegistry $decoratorRegistry
     ) {
-        $this->methodParameterResolver = new MethodParameterResolver();
+        $this->methodParameterResolver = new MethodParameterResolver($this);
     }
 
     public function call(callable $callable, array $parameters = []): mixed
@@ -48,6 +48,7 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         $abstract = $this->resolveAlias($abstract);
 
         $instance = $this->instanceStore->getInstance($abstract);
+
         if ($instance) {
             return $instance;
         }
@@ -57,13 +58,13 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
 
     private function resolveBinding(string $abstract, array $parameters): object
     {
-
         $binding = $this->bindingRegistry->getBinding($abstract);
 
         $concrete = $binding['concrete'] ?? $abstract;
         $bindingParameters = $binding['parameters'] ?? [];
 
         $allParameters = array_merge($bindingParameters, $parameters);
+
 
         $object = $this->resolveConcrete($concrete, $allParameters);
 

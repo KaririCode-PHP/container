@@ -2,12 +2,19 @@
 
 declare(strict_types=1);
 
+namespace KaririCode\Container\Tests\Resolution\Resolvers;
+
+use KaririCode\Container\Bindings\BindingRegistry;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
+use KaririCode\Container\Instances\InstanceStore;
+use KaririCode\Container\Resolution\Decorators\DecoratorRegistry;
+use KaririCode\Container\Resolution\Resolvers\DependencyInjectionResolver;
 use KaririCode\Container\Resolution\Resolvers\MethodParameterResolver;
 use KaririCode\Container\Tests\Example\Services\User\UserService;
 use KaririCode\Container\Tests\Example\Services\Database\DatabaseService;
 use KaririCode\Container\Tests\Example\Services\Logging\LoggerService;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 
 final class MethodParameterResolverTest extends TestCase
 {
@@ -16,7 +23,16 @@ final class MethodParameterResolverTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->resolver = new MethodParameterResolver();
+        $instanceStore = new InstanceStore();
+        $bindingRegistry = new BindingRegistry();
+        $decoratorRegistry = new DecoratorRegistry();
+        $dependencyInjectionResolver = new DependencyInjectionResolver(
+            $instanceStore,
+            $bindingRegistry,
+            $decoratorRegistry,
+        );
+
+        $this->resolver = new MethodParameterResolver($dependencyInjectionResolver);
         $this->invokeMethodReflection = new ReflectionMethod(MethodParameterResolver::class, 'invokeMethod');
         $this->invokeMethodReflection->setAccessible(true);
     }

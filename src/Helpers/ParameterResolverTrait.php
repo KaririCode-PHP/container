@@ -12,10 +12,6 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Helpers;
 
-use ReflectionIntersectionType;
-use ReflectionNamedType;
-use ReflectionUnionType;
-
 /*
  * Trait ParameterResolverTrait
  *
@@ -29,11 +25,5 @@ trait ParameterResolverTrait
     private function isParameterAvailable(string $paramName, array $parameters): bool
     {
         return array_key_exists($paramName, $parameters);
-    }
-
-    private function isClassType(
-        ReflectionNamedType|ReflectionUnionType|ReflectionIntersectionType|null $type
-    ): bool {
-        return $type !== null && !$type->isBuiltin();
     }
 }

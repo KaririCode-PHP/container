@@ -10,7 +10,6 @@ use KaririCode\Container\Resolution\Decorators\DecoratorRegistry;
 use KaririCode\Container\Resolution\Resolvers\DependencyInjectionResolver;
 use KaririCode\Container\Tests\Example\Decorators\CustomDecorator;
 use KaririCode\Container\Tests\Example\Services\Contracts\LoggerService as LoggerServiceContract;
-use KaririCode\Container\Tests\Example\Services\User\UserService;
 use KaririCode\Container\Tests\Example\Services\Database\DatabaseService;
 use KaririCode\Container\Tests\Example\Services\Logging\LoggerService;
 
