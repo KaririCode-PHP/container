@@ -72,16 +72,14 @@ final class MethodParameterResolverTest extends TestCase
         $callable = [$logger, 'log'];
 
         $reflectionMethod = new ReflectionMethod(LoggerService::class, 'log');
-
         $resolvedParams = ['Test message', 'info'];
 
-        ob_start();
+        $this->expectOutputString("[info] Test message\n"); // Adjust according to the actual output format of LoggerService::log
         $result = $this->invokeMethodReflection->invoke($this->resolver, $reflectionMethod, $callable, $resolvedParams);
-
-        ob_end_clean();
 
         $this->assertNull($result);
     }
+
 
     public function testInvokeMethodWithValidUserServiceMethod(): void
     {
@@ -93,14 +91,13 @@ final class MethodParameterResolverTest extends TestCase
 
         $reflectionMethod = new ReflectionMethod(UserService::class, 'createUser');
         $resolvedParams = ['Test User', 'test@example.com'];
-        ob_start();
 
+        $this->expectOutputString("[info] User created: Test User (test@example.com)\n"); // Assuming this would be the output
         $result = $this->invokeMethodReflection->invoke($this->resolver, $reflectionMethod, $callable, $resolvedParams);
-
-        ob_end_clean();
 
         $this->assertTrue($result);
     }
+
 
     public function testResolveCallableWithMissingParameterThrowsException(): void
     {

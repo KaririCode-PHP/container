@@ -15,7 +15,7 @@ class UserService
 
     public function createUser(string $name, string $email): bool
     {
-        $this->logger->log("Criando usuário: $name ($email)");
+        $this->logger->log("User created: $name ($email)");
 
         $userData = [
             'name' => $name,
