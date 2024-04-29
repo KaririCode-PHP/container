@@ -21,7 +21,7 @@ trait ClassValidatorTrait
         return is_subclass_of($className, $baseClassName);
     }
 
-    private function isReflectorValid($reflector): bool
+    private function isReflectorValid(mixed $reflector): bool
     {
         return $reflector instanceof ReflectionFunction || $reflector instanceof ReflectionMethod;
     }

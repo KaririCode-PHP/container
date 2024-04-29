@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Resolution\Resolvers;
 
+use KaririCode\Container\Contracts\DependencyInjectionResolver;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use KaririCode\Container\Helpers\MethodValidatorTrait;
 use KaririCode\Container\Helpers\ParameterResolverTrait;
@@ -29,6 +30,12 @@ final class MethodParameterResolver
     use MethodValidatorTrait;
     use ParameterResolverTrait;
 
+    public function __construct(
+        private DependencyInjectionResolver $dependencyInjectionResolver
+    ) {
+
+    }
+
     public function resolveCallable(callable $callable, array $providedParameters = []): mixed
     {
         $reflector = $this->getCallableReflection($callable);
@@ -40,16 +47,17 @@ final class MethodParameterResolver
             $paramType = $param->getType() ;
             $paramName = $param->getName();
 
+
             if ($this->isParameterAvailable($paramName, $providedParameters)) {
                 $resolvedParameters[] = $providedParameters[$paramName];
+            } elseif ($paramType && !$paramType->isBuiltin()) {
+                $resolvedParameters[] = $this->dependencyInjectionResolver->make($paramType->getName());
             } elseif ($param->isDefaultValueAvailable()) {
                 $resolvedParameters[] = $param->getDefaultValue();
-            } elseif ($this->isClassType($paramType)) {
-                $className = $paramType->getName();
-                $resolvedParameters[] = new $className();
             } else {
                 throw DependencyInjectionResolverException::invalidParameter($paramName, 'Callable');
             }
+
         }
 
         return $this->invokeMethod($reflector, $callable, $resolvedParameters);

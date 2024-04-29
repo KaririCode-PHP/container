@@ -1,7 +1,11 @@
 <?php
 
+
 declare(strict_types=1);
 
+namespace KaririCode\Container\Tests\Resolution\Resolvers;
+
+use Exception;
 use KaririCode\Container\Contracts\DecoratorRegistry;
 use KaririCode\Container\Contracts\InstanceStore;
 use KaririCode\Container\Contracts\BindingRegistry;
@@ -65,12 +69,12 @@ final class DependencyInjectionResolverTest extends TestCase
             ->willReturn(null);
 
         // Configurando o BindingRegistry para fornecer uma resolução padrão
-        $this->bindingRegistry
+        $this->bindingRegistry->expects($this->any())
             ->method('getBinding')
             ->willReturn(['concrete' => $abstract]);
 
         // Simulando o comportamento para criar uma nova instância de UserService
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('make')
             ->willReturn(new UserService(
                 $this->createMock(LoggerService::class),
@@ -92,12 +96,12 @@ final class DependencyInjectionResolverTest extends TestCase
             $this->createMock(LoggerService::class),
             $this->createMock(DatabaseService::class)
         );
-        $this->decoratorRegistry
+        $this->decoratorRegistry->expects($this->any())
             ->method('applyDecorators')
             ->willReturn($decoratedInstance);
 
         // Resolvendo a vinculação usando o mock do DependencyInjectionResolver
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('make')
             ->willReturn($decoratedInstance);
 
@@ -117,7 +121,7 @@ final class DependencyInjectionResolverTest extends TestCase
         ];
 
         // Simulando a resolução de um binding com parâmetros
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('make')
             ->willReturn(new UserService(
                 new LoggerService(),
@@ -129,12 +133,11 @@ final class DependencyInjectionResolverTest extends TestCase
         $this->assertInstanceOf(UserService::class, $resolvedInstance);
     }
 
-    // Novo teste para garantir comportamento de exceção
     public function testResolveBindingThrowsExceptionForInvalidBinding(): void
     {
         $abstract = 'InvalidService';
 
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('make')
             ->willThrowException(new Exception("Invalid binding for $abstract"));
 
@@ -150,7 +153,7 @@ final class DependencyInjectionResolverTest extends TestCase
             return "Hello, {$name}!";
         };
 
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('call')
             ->willReturn("Hello, World!");
 
@@ -164,7 +167,7 @@ final class DependencyInjectionResolverTest extends TestCase
         $expectedBindingRegistry = $this->bindingRegistry;
 
         // Espera que getBindingRegistry retorne uma instância real
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('getBindingRegistry')
             ->willReturn($expectedBindingRegistry);
 
@@ -177,7 +180,7 @@ final class DependencyInjectionResolverTest extends TestCase
         $expectedInstanceStore = $this->instanceStore;
 
         // Espera que getInstanceStore retorne a instância correta
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('getInstanceStore')
             ->willReturn($expectedInstanceStore);
 
@@ -190,7 +193,7 @@ final class DependencyInjectionResolverTest extends TestCase
         $expectedDecoratorRegistry = $this->decoratorRegistry;
 
         // Espera que getDecoratorRegistry retorne a instância correta
-        $this->resolver
+        $this->resolver->expects($this->any())
             ->method('getDecoratorRegistry')
             ->willReturn($expectedDecoratorRegistry);
 

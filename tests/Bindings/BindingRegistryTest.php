@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KaririCode\Container\Tests\Bindings;
 
 use KaririCode\Container\Bindings\BindingRegistry;
@@ -143,6 +145,15 @@ final class BindingRegistryTest extends TestCase
 
         // Tentamos fazer o bind com a função anônima
         $this->bindingRegistry->bind('example', $callable);
+    }
+
+    public function testSingletonThrowsExceptionForInvalidAbstract(): void
+    {
+        $this->expectException(BindingRegistryException::class);
+        $this->expectExceptionMessage("Invalid abstract name: ''.");
+
+        // Attempt to register a singleton with an empty abstract
+        $this->bindingRegistry->singleton('');
     }
 
     private function resetBindings(): void

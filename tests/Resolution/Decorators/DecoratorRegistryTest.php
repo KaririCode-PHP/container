@@ -1,7 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
+namespace KaririCode\Container\Tests\Resolution\Decorators;
+
+use KaririCode\Container\Exceptions\DecoratorRegistryException;
 use KaririCode\Container\Resolution\Decorators\DecoratorRegistry;
 use KaririCode\Container\Tests\Example\Decorators\CustomDecorator;
+use KaririCode\Container\Tests\Example\Decorators\InvalidDecorator;
+use KaririCode\Container\Tests\Example\Services\Contracts\DatabaseService;
 use KaririCode\Container\Tests\Example\Services\Logging\LoggerService;
 use PHPUnit\Framework\TestCase;
 
@@ -27,54 +34,42 @@ final class DecoratorRegistryTest extends TestCase
 
     }
 
-    // public function testCannotRegisterDecoratorForEmptyAbstract(): void
-    // {
-    //     $this->expectException(DecoratorRegistryException::class);
+    public function testCannotRegisterDecoratorForEmptyAbstract(): void
+    {
+        $this->expectException(DecoratorRegistryException::class);
 
-    //     $this->decoratorRegistry->registerDecorator('', CustomDecorator::class);
-    // }
+        $this->decoratorRegistry->registerDecorator('', CustomDecorator::class);
+    }
 
-    // public function testCannotRegisterInvalidDecorator(): void
-    // {
-    //     $this->expectException(DecoratorRegistryException::class);
+    public function testCannotRegisterInvalidDecorator(): void
+    {
+        $this->expectException(DecoratorRegistryException::class);
 
-    //     $this->decoratorRegistry->registerDecorator(LoggerService::class, InvalidDecorator::class);
-    // }
+        $this->decoratorRegistry->registerDecorator(LoggerService::class, InvalidDecorator::class);
+    }
 
-    // public function testCanApplyMultipleDecorators(): void
-    // {
-    //     $this->decoratorRegistry->registerDecorator(DatabaseService::class, CustomDecorator::class);
-    //     $this->decoratorRegistry->registerDecorator(DatabaseService::class, CustomDecorator::class);
+    public function testApplyDecoratorReturnsOriginalInstanceIfNoDecoratorRegistered(): void
+    {
+        $logger = new LoggerService();
+        $decoratedLogger = $this->decoratorRegistry->applyDecorators(LoggerService::class, $logger);
 
-    //     $databaseService = new DatabaseService();
-    //     $decoratedDatabaseService = $this->decoratorRegistry->applyDecorators(DatabaseService::class, $databaseService);
+        $this->assertSame($logger, $decoratedLogger);
+    }
 
-    //     $this->assertInstanceOf(CustomDecorator::class, $decoratedDatabaseService);
+    public function testCannotApplyInvalidDecorator(): void
+    {
+        $this->expectException(DecoratorRegistryException::class);
 
-    // }
+        $this->decoratorRegistry->registerDecorator(DatabaseService::class, InvalidDecorator::class);
 
-    // public function testApplyDecoratorReturnsOriginalInstanceIfNoDecoratorRegistered(): void
-    // {
-    //     $logger = new LoggerService();
-    //     $decoratedLogger = $this->decoratorRegistry->applyDecorators(LoggerService::class, $logger);
+        $databaseService = new DatabaseService();
+        $this->decoratorRegistry->applyDecorators(DatabaseService::class, $databaseService);
+    }
 
-    //     $this->assertSame($logger, $decoratedLogger);
-    // }
+    public function testExceptionThrownWithInvalidDecoratorAndAbstract(): void
+    {
+        $this->expectException(DecoratorRegistryException::class);
 
-    // public function testCannotApplyInvalidDecorator(): void
-    // {
-    //     $this->expectException(DecoratorRegistryException::class);
-
-    //     $this->decoratorRegistry->registerDecorator(DatabaseService::class, InvalidDecorator::class);
-
-    //     $databaseService = new DatabaseService();
-    //     $this->decoratorRegistry->applyDecorators(DatabaseService::class, $databaseService);
-    // }
-
-    // public function testExceptionThrownWithInvalidDecoratorAndAbstract(): void
-    // {
-    //     $this->expectException(DecoratorRegistryException::class);
-
-    //     $this->decoratorRegistry->registerDecorator(LoggerService::class, "InvalidDecoratorReference");
-    // }
+        $this->decoratorRegistry->registerDecorator(LoggerService::class, "InvalidDecoratorReference");
+    }
 }
