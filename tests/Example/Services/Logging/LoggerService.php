@@ -6,6 +6,8 @@ use KaririCode\Container\Tests\Example\Services\Contracts\LoggerService as Logge
 
 class LoggerService implements LoggerServiceContract
 {
+    public bool $isDecorated = false;
+
     public function log(string $message, string $level = 'info'): void
     {
         echo "[{$level}] {$message}\n";

@@ -85,7 +85,7 @@ final class InstanceStoreTest extends TestCase
 
         $this->instanceStore->alias(DatabaseServiceContract::class, 'DBAlias');
 
-        $retrievedAbstract = $this->instanceStore->getAlias('DBAlias');
+        $retrievedAbstract = (string) $this->instanceStore->getAlias('DBAlias');
         $retrievedInstance = $this->instanceStore->getInstance($retrievedAbstract);
 
         $this->assertSame($retrievedInstance, $databaseService);

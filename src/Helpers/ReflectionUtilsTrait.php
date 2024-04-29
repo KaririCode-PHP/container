@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Helpers;
 
+use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
+use ReflectionClass;
 use ReflectionFunction;
 use ReflectionMethod;
 use ReflectionNamedType;
@@ -27,5 +29,15 @@ trait ReflectionUtilsTrait
         }
 
         return new ReflectionFunction(\Closure::fromCallable($callable));
+    }
+
+
+    private function getReflectionClass(string $concrete): ReflectionClass
+    {
+        if (!class_exists($concrete)) {
+            throw DependencyInjectionResolverException::classDoesNotExist($concrete);
+        }
+
+        return new ReflectionClass($concrete);
     }
 }

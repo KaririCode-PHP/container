@@ -6,9 +6,11 @@ use KaririCode\Container\Tests\Example\Services\Contracts\DatabaseService as Dat
 
 class DatabaseService implements DatabaseServiceContract
 {
-    public function query(string $sql): array
+    public function query(string $sql): self
     {
-        return [$sql];
+        echo $sql;
+
+        return $this;
     }
 
     public function insert(string $table, array $data): bool
