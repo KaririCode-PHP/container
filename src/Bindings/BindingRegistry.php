@@ -14,6 +14,7 @@ namespace KaririCode\Container\Bindings;
 
 use KaririCode\Container\Contracts\BindingRegistry as BindingRegistryContract;
 use KaririCode\Container\Exceptions\BindingRegistryException;
+use KaririCode\Container\Helpers\BindingValidationTrait;
 
 /*
  * Class BindingRegistry

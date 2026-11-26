@@ -17,6 +17,7 @@ use KaririCode\Container\Contracts\BindingRegistry;
 use KaririCode\Container\Contracts\DependencyInjectionResolver;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use KaririCode\Container\Helpers\ParameterResolverTrait;
+use KaririCode\Container\Helpers\ReflectionUtilsTrait;
 
 /*
  * Class ConstructorParameterResolver
@@ -26,6 +27,7 @@ use KaririCode\Container\Helpers\ParameterResolverTrait;
  */
 final class ConstructorParameterResolver
 {
+    use ReflectionUtilsTrait;
     use ParameterResolverTrait;
 
     public function __construct(

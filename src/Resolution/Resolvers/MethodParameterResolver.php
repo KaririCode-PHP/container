@@ -14,8 +14,8 @@ namespace KaririCode\Container\Resolution\Resolvers;
 
 use KaririCode\Container\Contracts\DependencyInjectionResolver;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
-use KaririCode\Container\Helpers\MethodValidatorTrait;
 use KaririCode\Container\Helpers\ParameterResolverTrait;
+use KaririCode\Container\Helpers\ReflectionUtilsTrait;
 use ReflectionFunction;
 use ReflectionMethod;
 
@@ -27,7 +27,7 @@ use ReflectionMethod;
  */
 final class MethodParameterResolver
 {
-    use MethodValidatorTrait;
+    use ReflectionUtilsTrait;
     use ParameterResolverTrait;
 
     public function __construct(

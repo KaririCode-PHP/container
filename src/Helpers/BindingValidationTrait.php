@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace KaririCode\Container\Bindings;
+namespace KaririCode\Container\Helpers;
 
 use KaririCode\Container\Exceptions\BindingRegistryException;
 use ReflectionFunction;
