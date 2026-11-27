@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Helpers;
 
-/*
+/**
  * Trait ParameterResolverTrait
  *
  * The ParameterResolverTrait provides utility methods for resolving parameters
@@ -20,8 +20,11 @@ namespace KaririCode\Container\Helpers;
  */
 trait ParameterResolverTrait
 {
+    /**
+     * @param array<string, mixed> $parameters
+     */
     private function isParameterAvailable(string $paramName, array $parameters): bool
     {
-        return array_key_exists($paramName, $parameters);
+        return \array_key_exists($paramName, $parameters);
     }
 }

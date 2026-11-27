@@ -15,7 +15,7 @@ namespace KaririCode\Container\Instances;
 use KaririCode\Container\Contracts\InstanceStore as InstanceStoreContract;
 use KaririCode\Container\Exceptions\InstanceStoreException;
 
-/*
+/**
  * Class InstanceStore
  *
  * The InstanceStore class is responsible for storing and retrieving instances in the dependency injection container.
@@ -23,9 +23,13 @@ use KaririCode\Container\Exceptions\InstanceStoreException;
  */
 final class InstanceStore implements InstanceStoreContract
 {
+    /** @var array<string, object> */
     private array $instances = [];
+
+    /** @var array<string, string> */
     private array $aliases = [];
 
+    #[\Override]
     public function instance(string $abstract, object $instance): void
     {
         if (empty($abstract)) {
@@ -39,7 +43,7 @@ final class InstanceStore implements InstanceStoreContract
         $this->instances[$abstract] = $instance;
     }
 
-    /*
+    /**
      * Registers an alias for the given abstract.
      *
      * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
@@ -47,6 +51,7 @@ final class InstanceStore implements InstanceStoreContract
      *
      * @throws InstanceStoreException If the abstract or alias is empty, or if the alias already exists.
      */
+    #[\Override]
     public function alias(string $abstract, string $alias): void
     {
         if (empty($abstract) || empty($alias)) {
@@ -60,7 +65,7 @@ final class InstanceStore implements InstanceStoreContract
         $this->aliases[$alias] = $abstract;
     }
 
-    /*
+    /**
      * Retrieves the instance for the given abstract.
      *
      * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
@@ -69,6 +74,7 @@ final class InstanceStore implements InstanceStoreContract
      *
      * @throws InstanceStoreException If the abstract is empty.
      */
+    #[\Override]
     public function getInstance(string $abstract): ?object
     {
         if (empty($abstract)) {
@@ -78,7 +84,7 @@ final class InstanceStore implements InstanceStoreContract
         return $this->instances[$abstract] ?? null;
     }
 
-    /*
+    /**
      * Retrieves the abstract for the given alias.
      *
      * @param string $alias The alias for which to retrieve the abstract.
@@ -87,6 +93,7 @@ final class InstanceStore implements InstanceStoreContract
      *
      * @throws InstanceStoreException If the alias is empty.
      */
+    #[\Override]
     public function getAlias(string $alias): ?string
     {
         if (empty($alias)) {
@@ -96,11 +103,19 @@ final class InstanceStore implements InstanceStoreContract
         return $this->aliases[$alias] ?? null;
     }
 
+    /**
+     * @return array<string, object>
+     */
+    #[\Override]
     public function getInstances(): array
     {
         return $this->instances;
     }
 
+    /**
+     * @return array<string, string>
+     */
+    #[\Override]
     public function getAliases(): array
     {
         return $this->aliases;

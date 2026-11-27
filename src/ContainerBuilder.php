@@ -17,7 +17,7 @@ use KaririCode\Container\Instances\InstanceStore;
 use KaririCode\Container\Resolution\Decorators\DecoratorRegistry;
 use KaririCode\Container\Resolution\Resolvers\DependencyInjectionResolver;
 
-/*
+/**
  * Class ContainerBuilder
  *
  * The ContainerBuilder class provides a static method for creating a new instance of the Container.

@@ -16,9 +16,10 @@ use KaririCode\Container\Contracts\BindingRegistry;
 use KaririCode\Container\Contracts\DecoratorRegistry;
 use KaririCode\Container\Contracts\DependencyInjectionResolver as DependencyInjectionResolverContract;
 use KaririCode\Container\Contracts\InstanceStore;
+use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use KaririCode\Container\Helpers\ReflectionUtilsTrait;
 
-/*
+/**
  * Class DependencyInjectionResolver
  *
  * The DependencyInjectionResolver class is the main class responsible for resolving dependencies
@@ -33,64 +34,89 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
     public function __construct(
         private InstanceStore $instanceStore,
         private BindingRegistry $bindingRegistry,
-        private DecoratorRegistry $decoratorRegistry
+        private DecoratorRegistry $decoratorRegistry,
     ) {
         $this->methodParameterResolver = new MethodParameterResolver($this);
     }
 
+    /**
+     * @param callable(mixed...): mixed $callable
+     * @param array<string, mixed> $parameters
+     */
+    #[\Override]
     public function call(callable $callable, array $parameters = []): mixed
     {
         return $this->methodParameterResolver->resolveCallable($callable, $parameters);
     }
 
+    /**
+     * @param array<string, mixed> $parameters
+     */
+    #[\Override]
     public function make(string $abstract, array $parameters = []): object
     {
         $abstract = $this->resolveAlias($abstract);
 
         $instance = $this->instanceStore->getInstance($abstract);
 
-        if ($instance) {
+        if (null !== $instance) {
             return $instance;
         }
 
         return $this->resolveBinding($abstract, $parameters);
     }
 
+    /**
+     * Builds the binding of $abstract (or $abstract itself), applies the
+     * decorators registered for the concrete class and then those registered
+     * for $abstract, and keeps a singleton in the instance store.
+     *
+     * @param array<string, mixed> $parameters
+     */
     private function resolveBinding(string $abstract, array $parameters): object
     {
         $binding = $this->bindingRegistry->getBinding($abstract);
 
         $concrete = $binding['concrete'] ?? $abstract;
-        $bindingParameters = $binding['parameters'] ?? [];
+        $allParameters = array_merge($binding['parameters'] ?? [], $parameters);
 
-        $allParameters = array_merge($bindingParameters, $parameters);
+        $object = $this->resolveConcrete($abstract, $concrete, $allParameters);
 
+        if (\is_string($concrete) && $concrete !== $abstract) {
+            $object = $this->decoratorRegistry->applyDecorators($concrete, $object);
+        }
+        $object = $this->decoratorRegistry->applyDecorators($abstract, $object);
 
-        $object = $this->resolveConcrete($concrete, $allParameters);
-
-        if ($this->bindingRegistry->getSingleton($abstract)) {
+        if (null !== $this->bindingRegistry->getSingleton($abstract)) {
             $this->instanceStore->instance($abstract, $object);
         }
 
         return $object;
     }
 
-    private function resolveConcrete(string|callable $concrete, array $parameters): object
+    /**
+     * @param string|(callable(mixed...): mixed) $concrete
+     * @param array<string, mixed> $parameters
+     */
+    private function resolveConcrete(string $abstract, string|callable $concrete, array $parameters): object
     {
-        if (is_callable($concrete)) {
-            return $this->methodParameterResolver->resolveCallable($concrete, $parameters);
+        if (\is_callable($concrete)) {
+            $object = $this->methodParameterResolver->resolveCallable($concrete, $parameters);
+            if (! \is_object($object)) {
+                throw DependencyInjectionResolverException::factoryReturnedNoObject($abstract, get_debug_type($object));
+            }
+
+            return $object;
         }
 
         $reflector = $this->getReflectionClass($concrete);
+        $constructor = $reflector->getConstructor();
 
-        if ($reflector->getConstructor()) {
-            $dependencies = $this->resolveConstructorParameters($reflector->getConstructor()->getParameters(), $parameters);
-            $object = $reflector->newInstanceArgs($dependencies);
-        } else {
-            $object = $reflector->newInstance();
+        if (null === $constructor) {
+            return $reflector->newInstance();
         }
 
-        return $this->decoratorRegistry->applyDecorators($concrete, $object);
+        return $reflector->newInstanceArgs($this->resolveConstructorParameters($constructor->getParameters(), $parameters));
     }
 
     private function resolveAlias(string $abstract): string
@@ -98,25 +124,31 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
         return $this->instanceStore->getAlias($abstract) ?? $abstract;
     }
 
+    /**
+     * @param list<\ReflectionParameter> $constructorParams
+     * @param array<string, mixed> $parameters
+     * @return list<mixed>
+     */
     private function resolveConstructorParameters(array $constructorParams, array $parameters): array
     {
-        $resolver = new ConstructorParameterResolver(
-            $this->bindingRegistry,
-            $this
-        );
+        $resolver = new ConstructorParameterResolver($this);
+
         return $resolver->resolveConstructorParameters($constructorParams, $parameters);
     }
 
+    #[\Override]
     public function getInstanceStore(): InstanceStore
     {
         return $this->instanceStore;
     }
 
+    #[\Override]
     public function getBindingRegistry(): BindingRegistry
     {
         return $this->bindingRegistry;
     }
 
+    #[\Override]
     public function getDecoratorRegistry(): DecoratorRegistry
     {
         return $this->decoratorRegistry;

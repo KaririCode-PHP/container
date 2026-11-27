@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Contracts;
 
-/*
+/**
  * Interface Decorator
  *
  * The Decorator interface defines the contract for decorators in the dependency injection container.
@@ -20,7 +20,7 @@ namespace KaririCode\Container\Contracts;
  */
 interface Decorator
 {
-    /*
+    /**
      * Decorates the given object with additional functionality.
      *
      * @param object $objectDecorated The object to be decorated.

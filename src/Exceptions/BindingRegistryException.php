@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 /*
  * This file is part of the KaririCode Framework.
  *
@@ -12,7 +14,7 @@ namespace KaririCode\Container\Exceptions;
 
 use Exception;
 
-/*
+/**
  * Class BindingRegistryException
  *
  * The BindingRegistryException class represents exceptions that occur during the registration
@@ -20,7 +22,7 @@ use Exception;
  */
 final class BindingRegistryException extends Exception
 {
-    /*
+    /**
      * Creates a new BindingRegistryException instance with a message indicating an invalid abstract.
      *
      * @param string $abstract The invalid abstract identifier.
@@ -32,7 +34,7 @@ final class BindingRegistryException extends Exception
         return new self("Invalid abstract name: '{$abstract}'.");
     }
 
-    /*
+    /**
      * Creates a new BindingRegistryException instance with a message indicating a non-instantiable target.
      *
      * @param string $target The non-instantiable target.

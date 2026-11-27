@@ -12,14 +12,14 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Contracts;
 
-/*
+/**
  * Interface DecoratorRegistry
  *
  * The DecoratorRegistry interface defines the contract for managing decorators in the dependency injection container.
  */
 interface DecoratorRegistry
 {
-    /*
+    /**
      * Registers a decorator for the given abstract.
      *
      * @param string $abstract The abstract identifier (e.g., interface or abstract class name).
@@ -27,7 +27,7 @@ interface DecoratorRegistry
      */
     public function registerDecorator(string $abstract, string|Decorator $decorator): void;
 
-    /*
+    /**
      * Applies the registered decorators to the given instance.
      *
      * @param string $abstract The abstract identifier (e.g., interface or abstract class name).

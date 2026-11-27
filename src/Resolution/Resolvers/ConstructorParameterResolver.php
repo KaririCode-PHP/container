@@ -13,13 +13,12 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Resolution\Resolvers;
 
-use KaririCode\Container\Contracts\BindingRegistry;
 use KaririCode\Container\Contracts\DependencyInjectionResolver;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use KaririCode\Container\Helpers\ParameterResolverTrait;
 use KaririCode\Container\Helpers\ReflectionUtilsTrait;
 
-/*
+/**
  * Class ConstructorParameterResolver
  *
  * The ConstructorParameterResolver class is responsible for resolving constructor parameters
@@ -31,14 +30,18 @@ final class ConstructorParameterResolver
     use ParameterResolverTrait;
 
     public function __construct(
-        private BindingRegistry $bindingRegistry,
-        private DependencyInjectionResolver $dependencyInjectionResolver
+        private DependencyInjectionResolver $dependencyInjectionResolver,
     ) {
     }
 
+    /**
+     * @param list<\ReflectionParameter> $constructorParams
+     * @param array<string, mixed> $parameters Arguments by parameter name.
+     * @return list<mixed>
+     */
     public function resolveConstructorParameters(
         array $constructorParams,
-        array $parameters
+        array $parameters,
     ): array {
         $resolvedParameters = [];
 
@@ -60,19 +63,18 @@ final class ConstructorParameterResolver
         return $resolvedParameters;
     }
 
-
+    /**
+     * The container resolves the dependency as make() would: through its
+     * alias, a stored instance, its binding (a class or a factory), the
+     * singleton store and the decorators. Following the binding here instead
+     * built a new object for a singleton and failed on a factory binding.
+     */
     private function resolveDependency(string $abstract): object
     {
-        if ($this->doesClassExist($abstract)) {
-            $binding = $this->bindingRegistry->getBinding($abstract);
-            if ($binding) {
-                $concrete = $binding['concrete'];
-                return $this->resolveDependency($concrete);
-            }
-
-            return $this->dependencyInjectionResolver->make($abstract);
+        if (! $this->doesClassExist($abstract)) {
+            throw DependencyInjectionResolverException::classDoesNotExist($abstract);
         }
 
-        throw DependencyInjectionResolverException::classDoesNotExist($abstract);
+        return $this->dependencyInjectionResolver->make($abstract);
     }
 }

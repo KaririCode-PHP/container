@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 /*
  * This file is part of the KaririCode Framework.
  *
@@ -13,7 +15,7 @@ namespace KaririCode\Container\Exceptions;
 use Exception;
 use ReflectionException;
 
-/*
+/**
  * Class DependencyResolverException
  *
  * The DependencyResolverException class represents exceptions that occur during the resolution
@@ -21,13 +23,17 @@ use ReflectionException;
  */
 final class DependencyInjectionResolverException extends Exception
 {
+    /**
+     * @param callable(mixed...): mixed $callable
+     */
     public static function invalidCallableStructure(string $context, callable $callable): self
     {
-        $callableDescription = is_array($callable) ? json_encode($callable) : gettype($callable);
+        $callableDescription = \is_array($callable) ? json_encode($callable) : \gettype($callable);
+
         return new self("Invalid callable structure in $context. Given callable: $callableDescription");
     }
 
-    /*
+    /**
      * Creates a new DependencyResolverException instance with a message indicating a non-existent class.
      *
      * @param string $class The non-existent class name.
@@ -39,7 +45,7 @@ final class DependencyInjectionResolverException extends Exception
         return new self("The class [{$class}] does not exist.");
     }
 
-    /*
+    /**
      * Creates a new DependencyResolverException instance with a message indicating a reflection error.
      *
      * @param string $target The target for which the reflection error occurred.
@@ -52,7 +58,7 @@ final class DependencyInjectionResolverException extends Exception
         return new self("Error resolving the target [{$target}]: {$previous->getMessage()}", 0, $previous);
     }
 
-    /*
+    /**
      * Creates a new DependencyResolverException instance with a message indicating an invalid parameter.
      *
      * @param string $parameter The invalid parameter name.
@@ -63,5 +69,13 @@ final class DependencyInjectionResolverException extends Exception
     public static function invalidParameter(string $parameter, string $context): self
     {
         return new self("The parameter [{$parameter}] is invalid in the context of {$context}.");
+    }
+
+    /**
+     * A factory bound to an abstract returned something other than an object.
+     */
+    public static function factoryReturnedNoObject(string $abstract, string $returnedType): self
+    {
+        return new self("The factory bound to [{$abstract}] returned {$returnedType}, not an object.");
     }
 }

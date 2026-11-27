@@ -15,7 +15,7 @@ namespace KaririCode\Container\Exceptions;
 
 use Exception;
 
-/*
+/**
  * Class InstanceStoreException
  *
  * The InstanceStoreException class represents exceptions that occur during the storage
@@ -23,7 +23,7 @@ use Exception;
  */
 final class InstanceStoreException extends Exception
 {
-    /*
+    /**
      * Creates a new InstanceStoreException instance with a message indicating an invalid abstract.
      *
      * @param string $abstract The invalid abstract identifier.
@@ -35,7 +35,7 @@ final class InstanceStoreException extends Exception
         return new self("Invalid abstract: {$abstract}");
     }
 
-    /*
+    /**
      * Creates a new InstanceStoreException instance with a message indicating that an instance already exists.
      *
      * @param string $abstract The abstract identifier for which an instance already exists.
@@ -47,7 +47,7 @@ final class InstanceStoreException extends Exception
         return new self("Instance [{$abstract}] already exists.");
     }
 
-    /*
+    /**
      * Creates a new InstanceStoreException instance with a message indicating an invalid alias.
      *
      * @param string $alias The invalid alias.
@@ -59,7 +59,7 @@ final class InstanceStoreException extends Exception
         return new self("Invalid alias: {$alias}");
     }
 
-    /*
+    /**
      * Creates a new InstanceStoreException instance with a message indicating that an alias already exists.
      *
      * @param string $alias The alias that already exists.

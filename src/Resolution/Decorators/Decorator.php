@@ -14,7 +14,7 @@ namespace KaririCode\Container\Resolution\Decorators;
 
 use KaririCode\Container\Contracts\Decorator as DecoratorContract;
 
-/*
+/**
  * Abstract Class Decorator
  *
  * The Decorator abstract class provides a base implementation for decorators in the dependency injection container.
@@ -24,16 +24,18 @@ abstract class Decorator implements DecoratorContract
 {
     protected object $component;
 
-    /*
+    /**
      * Decorates the given object with additional functionality.
      *
      * @param object $objectDecorated The object to be decorated.
      *
      * @return Decorator The decorator instance with the decorated object.
      */
+    #[\Override]
     public function decorate(object $objectDecorated): Decorator
     {
         $this->component = clone $objectDecorated;
+
         return $this;
     }
 }

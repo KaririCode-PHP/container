@@ -1,4 +1,6 @@
 <?php
+
+declare(strict_types=1);
 /*
  * This file is part of the KaririCode Framework.
  *
@@ -13,7 +15,7 @@ namespace KaririCode\Container\Exceptions;
 use Exception;
 use KaririCode\Container\Contracts\Decorator;
 
-/*
+/**
  * Class DecoratorRegistryException
  *
  * The DecoratorRegistryException class represents exceptions that occur during the registration
@@ -21,7 +23,7 @@ use KaririCode\Container\Contracts\Decorator;
  */
 final class DecoratorRegistryException extends Exception
 {
-    /*
+    /**
      * Creates a new BindingRegistryException instance with a message indicating an invalid abstract.
      *
      * @param string $abstract The invalid abstract identifier.
@@ -33,20 +35,21 @@ final class DecoratorRegistryException extends Exception
         return new self("Invalid abstract name: '{$abstract}'.");
     }
 
-    /*
+    /**
      * Creates a new DecoratorRegistryException instance with a message indicating an invalid decorator.
      *
-     * @param Decorator $decorator The invalid decorator instance.
+     * @param string|Decorator $decorator The invalid decorator, or its class name.
      * @param string $abstract The abstract identifier for which the decorator is invalid.
      * @return self
      */
     public static function invalidDecorator(string|Decorator $decorator, string $abstract): self
     {
-        $decoratorClass = is_object($decorator) ? get_class($decorator) : $decorator;
+        $decoratorClass = \is_object($decorator) ? \get_class($decorator) : $decorator;
+
         return new self("Invalid decorator [$decoratorClass] for type [$abstract]");
     }
 
-    /*
+    /**
      * Creates a new DecoratorRegistryException instance with a message indicating a non-existent class.
      *
      * @param string $class The non-existent class name.

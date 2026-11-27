@@ -1,17 +1,27 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KaririCode\Container\Helpers;
 
 trait ClassValidatorTrait
 {
+    /**
+     * @phpstan-assert-if-true class-string $className
+     *
+     * @psalm-assert-if-true class-string $className
+     */
     private function isClassReferenceValid(string $className): bool
     {
-        return is_string($className) && class_exists($className);
+        return class_exists($className);
     }
 
+    /**
+     * @param class-string $baseClassName
+     */
     private function isSubclassOfClass(string $className, string $baseClassName): bool
     {
-        if (!$this->isClassReferenceValid($className)) {
+        if (! $this->isClassReferenceValid($className)) {
             return false;
         }
 
