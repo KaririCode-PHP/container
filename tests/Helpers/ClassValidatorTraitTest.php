@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Tests\Helpers;
 
-use PHPUnit\Framework\TestCase;
 use KaririCode\Container\Helpers\ClassValidatorTrait;
+use PHPUnit\Framework\TestCase;
 
 final class ClassValidatorTraitTest extends TestCase
 {

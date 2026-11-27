@@ -6,8 +6,8 @@ namespace KaririCode\Container\Tests\Helpers;
 
 use DateTime;
 use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
-use PHPUnit\Framework\TestCase;
 use KaririCode\Container\Helpers\ReflectionUtilsTrait;
+use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionFunction;
 use ReflectionMethod;
@@ -21,6 +21,7 @@ final class ReflectionUtilsTraitTest extends TestCase
     {
         $refFunc = new ReflectionFunction($functionName);
         $params = $refFunc->getParameters();
+
         return $params[$paramIndex]->getType();
     }
 
@@ -60,7 +61,9 @@ final class ReflectionUtilsTraitTest extends TestCase
 
     public function testGetCallableReflectionWithClosure(): void
     {
-        $callable = function () { return 'Hello'; };
+        $callable = function () {
+            return 'Hello';
+        };
         $reflection = $this->getCallableReflection($callable);
         $this->assertInstanceOf(ReflectionFunction::class, $reflection);
     }

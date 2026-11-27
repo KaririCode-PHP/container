@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KaririCode\Container\Tests\Example\Services\Database;
 
 use KaririCode\Container\Tests\Example\Services\Contracts\DatabaseService as DatabaseServiceContract;

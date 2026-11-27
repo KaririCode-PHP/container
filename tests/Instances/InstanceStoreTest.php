@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace KaririCode\Container\Tests\Instances;
 
-use PHPUnit\Framework\TestCase;
-use KaririCode\Container\Instances\InstanceStore;
 use KaririCode\Container\Exceptions\InstanceStoreException;
+use KaririCode\Container\Instances\InstanceStore;
 use KaririCode\Container\Tests\Example\Services\Contracts\DatabaseService as DatabaseServiceContract;
 use KaririCode\Container\Tests\Example\Services\Contracts\LoggerService as LoggerServiceContract;
 use KaririCode\Container\Tests\Example\Services\Database\DatabaseService;
 use KaririCode\Container\Tests\Example\Services\Logging\LoggerService;
+use PHPUnit\Framework\TestCase;
 
 final class InstanceStoreTest extends TestCase
 {
@@ -141,5 +141,4 @@ final class InstanceStoreTest extends TestCase
 
         $this->instanceStore->getAlias('');
     }
-
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace KaririCode\Container\Tests\Example\Services\User;
 
 use KaririCode\Container\Tests\Example\Services\Contracts\DatabaseService;
@@ -9,7 +11,7 @@ class UserService
 {
     public function __construct(
         private LoggerService $logger,
-        private DatabaseService $database
+        private DatabaseService $database,
     ) {
     }
 

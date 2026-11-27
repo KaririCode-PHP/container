@@ -10,9 +10,9 @@ use KaririCode\Container\Instances\InstanceStore;
 use KaririCode\Container\Resolution\Decorators\DecoratorRegistry;
 use KaririCode\Container\Resolution\Resolvers\DependencyInjectionResolver;
 use KaririCode\Container\Resolution\Resolvers\MethodParameterResolver;
-use KaririCode\Container\Tests\Example\Services\User\UserService;
 use KaririCode\Container\Tests\Example\Services\Database\DatabaseService;
 use KaririCode\Container\Tests\Example\Services\Logging\LoggerService;
+use KaririCode\Container\Tests\Example\Services\User\UserService;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
@@ -96,7 +96,6 @@ final class MethodParameterResolverTest extends TestCase
         $this->assertNull($result);
     }
 
-
     public function testInvokeMethodWithValidUserServiceMethod(): void
     {
         $logger = new LoggerService();
@@ -113,7 +112,6 @@ final class MethodParameterResolverTest extends TestCase
 
         $this->assertTrue($result);
     }
-
 
     public function testResolveCallableWithMissingParameterThrowsException(): void
     {

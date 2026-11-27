@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use KaririCode\Container\ContainerBuilder;
 
 require __DIR__ . "/../vendor/autoload.php";
@@ -18,6 +20,7 @@ $container->bind(EmailSenderInterface::class, function () {
         {
             // Lógica para enviar o e-mail
             echo "Enviando e-mail para $recipient com assunto '$subject' e corpo '$body'\n";
+
             return true;
         }
     };
