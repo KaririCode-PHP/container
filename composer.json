@@ -30,7 +30,7 @@
     }
   },
   "support": {
-    "issues": "https://github.com/KaririCode-Framework/kariricode-container/issues",
-    "source": "https://github.com/KaririCode-Framework/kariricode-container"
+    "issues": "https://github.com/KaririCode-PHP/container/issues",
+    "source": "https://github.com/KaririCode-PHP/container"
   }
 }
