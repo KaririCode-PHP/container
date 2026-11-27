@@ -58,3 +58,6 @@ temp/
 tmp/
 .vscode/launch.json
 .vscode/extensions.json
+
+# KaririCode Devkit (generated, see devkit.php)
+/.kcode/
