@@ -1,38 +1,47 @@
-# KaririCode Container - A Component of the KaririCode Framework
+# KaririCode Modular Container
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](README.md)
-[![pt-br](https://img.shields.io/badge/lang-pt--br-green.svg)](README.pt-br.md)
+[![CI](https://github.com/KaririCode-PHP/container/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/container/actions/workflows/ci.yml)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![PHPUnit](https://img.shields.io/badge/PHPUnit-78E130?style=for-the-badge&logo=phpunit&logoColor=white)
+Dependency injection container with bindings, singletons, instances, decorators, aliases and method resolution.
 
 Welcome to KaririCode Container, a component of the KaririCode Framework designed for dependency injection and component resolution in PHP 8.3. This repository provides a robust container to register bindings, apply decorators, manage aliases, and resolve dependencies.
 
-## Table of Contents
+[Português](README.pt-br.md)
 
-- [Introduction](#introduction)
+## Contents
+
+- [Overview](#overview)
+- [Requirements](#requirements)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Development](#development)
-- [Contribution](#contribution)
+- [Security](#security)
+- [Contributing](#contributing)
 - [License](#license)
 
-## Introduction
+## Overview
 
 KaririCode Container is a dependency injection system for PHP 8.3. It offers a streamlined interface for managing bindings, singletons, instances, decorators, and method resolution, promoting modular and high-cohesion design.
 
+## Requirements
+
+- PHP ^8.3
+
 ## Installation
 
-To install KaririCode Container, you need PHP 8.3 or later. Install via Composer:
+The package is not on Packagist. Add the repository to `composer.json`, then
+require it:
 
-```bash
-composer require kariricode/container
+```json
+"repositories": [
+    {"type": "vcs", "url": "https://github.com/KaririCode-PHP/container"}
+]
 ```
 
-Make sure to add the Composer autoloader to your project:
-
-```php
-require __DIR__ . '/vendor/autoload.php';
+```bash
+composer require kariricode/modular-container:dev-main
 ```
 
 ## Usage
@@ -138,7 +147,13 @@ kcode quality --docker    # the same gate inside the kcode PHP container
 
 Project overrides go in `devkit.php` (`kcode init --config` writes a template); run `kcode init` after editing it. `kcode clean --all` removes `.kcode/`.
 
-## Contribution
+## Security
+
+Report a vulnerability privately through
+[GitHub security advisories](https://github.com/KaririCode-PHP/container/security/advisories/new);
+please do not open a public issue.
+
+## Contributing
 
 If you'd like to contribute to this project, please follow these guidelines:
 
@@ -148,6 +163,9 @@ If you'd like to contribute to this project, please follow these guidelines:
 4. Ensure to add tests for your feature.
 5. Follow the project's coding style and maintain high test coverage.
 
+Questions and bug reports go to
+[GitHub issues](https://github.com/KaririCode-PHP/container/issues).
+
 ## License
 
-This project is licensed under the [MIT License](LICENSE). Refer to the license file for more details.
+[MIT](LICENSE) © Kariri PHP Framework
