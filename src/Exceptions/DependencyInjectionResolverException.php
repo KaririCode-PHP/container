@@ -80,4 +80,14 @@ final class DependencyInjectionResolverException extends Exception
     {
         return new self("The factory bound to [{$abstract}] returned {$returnedType}, not an object.");
     }
+
+    /**
+     * An abstract needs itself, directly or through other dependencies.
+     *
+     * @param non-empty-list<string> $chain The abstracts in the order they were requested, ending with the repeated one.
+     */
+    public static function circularDependency(array $chain): self
+    {
+        return new self('Circular dependency: ' . implode(' -> ', $chain) . '.');
+    }
 }
