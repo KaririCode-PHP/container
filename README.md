@@ -132,7 +132,6 @@ $singletons = $container->binding->getSingletons();
 ## Limits
 
 - Autowiring resolves parameters typed with one class or interface: union and intersection types, and scalars without a given value or a default, fail with `DependencyInjectionResolverException`.
-- There is no circular-dependency check: two classes that need each other make `make()` recurse until PHP crashes (checked on PHP 8.4: exit 139).
 - It does not implement PSR-11: the package depends on nothing, and `psr/container` consumers need an adapter.
 - Every resolution uses reflection; there is no compiled container.
 

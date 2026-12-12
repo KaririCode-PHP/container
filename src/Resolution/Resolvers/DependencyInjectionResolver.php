@@ -33,6 +33,14 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
 
     private MethodParameterResolver $methodParameterResolver;
 
+    /**
+     * The abstracts being built, outermost first: a key that comes back
+     * while its own build runs is a circular dependency.
+     *
+     * @var array<string, true>
+     */
+    private array $resolving = [];
+
     public function __construct(
         private InstanceStore $instanceStore,
         private BindingRegistry $bindingRegistry,
@@ -65,7 +73,17 @@ class DependencyInjectionResolver implements DependencyInjectionResolverContract
             return $instance;
         }
 
-        return $this->resolveBinding($abstract, $parameters);
+        if (isset($this->resolving[$abstract])) {
+            throw DependencyInjectionResolverException::circularDependency([...array_keys($this->resolving), $abstract]);
+        }
+
+        $this->resolving[$abstract] = true;
+
+        try {
+            return $this->resolveBinding($abstract, $parameters);
+        } finally {
+            unset($this->resolving[$abstract]);
+        }
     }
 
     /**

@@ -9,6 +9,9 @@ use KaririCode\Container\Exceptions\DependencyInjectionResolverException;
 use KaririCode\Container\Instances\InstanceStore;
 use KaririCode\Container\Resolution\Decorators\DecoratorRegistry;
 use KaririCode\Container\Resolution\Resolvers\DependencyInjectionResolver;
+use KaririCode\Container\Tests\Example\Circular\First;
+use KaririCode\Container\Tests\Example\Circular\Second;
+use KaririCode\Container\Tests\Example\Circular\SelfDependent;
 use KaririCode\Container\Tests\Example\Decorators\CustomDecorator;
 use KaririCode\Container\Tests\Example\Services\Contracts\DatabaseService as DatabaseServiceContract;
 use KaririCode\Container\Tests\Example\Services\Contracts\LoggerService as LoggerServiceContract;
@@ -113,9 +116,37 @@ final class DependencyInjectionResolverTest extends TestCase
         $this->assertSame($this->instanceStore, $this->resolver->getInstanceStore());
         $this->assertSame($this->decoratorRegistry, $this->resolver->getDecoratorRegistry());
     }
+
+    public function testACircularDependencyFailsWithTheChainInsteadOfRecursing(): void
+    {
+        $this->expectException(DependencyInjectionResolverException::class);
+        $this->expectExceptionMessage('Circular dependency: ' . First::class . ' -> ' . Second::class . ' -> ' . First::class . '.');
+
+        $this->resolver->make(First::class);
+    }
+
+    public function testAClassThatNeedsItselfFails(): void
+    {
+        $this->expectException(DependencyInjectionResolverException::class);
+        $this->expectExceptionMessage('Circular dependency: ' . SelfDependent::class . ' -> ' . SelfDependent::class . '.');
+
+        $this->resolver->make(SelfDependent::class);
+    }
+
+    public function testTheResolverRecoversAfterACircularDependency(): void
+    {
+        try {
+            $this->resolver->make(First::class);
+            self::fail('A circular dependency must throw.');
+        } catch (DependencyInjectionResolverException) {
+        }
+
+        self::assertInstanceOf(LoggerService::class, $this->resolver->make(LoggerService::class));
+    }
 }
 
 final class Greeting
 {
     public function __construct(public readonly string $text) {}
+
 }
