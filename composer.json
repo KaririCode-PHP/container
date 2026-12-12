@@ -19,6 +19,18 @@
   "require": {
     "php": "^8.3"
   },
+  "extra": {
+    "kariricode": {
+      "arfa": {
+        "version": "1.3",
+        "level": 1
+      },
+      "asvs": {
+        "version": "5.0",
+        "level": 1
+      }
+    }
+  },
   "autoload": {
     "psr-4": {
       "KaririCode\\Container\\": "src"

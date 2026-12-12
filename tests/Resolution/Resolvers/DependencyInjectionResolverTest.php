@@ -117,7 +117,5 @@ final class DependencyInjectionResolverTest extends TestCase
 
 final class Greeting
 {
-    public function __construct(public readonly string $text)
-    {
-    }
+    public function __construct(public readonly string $text) {}
 }

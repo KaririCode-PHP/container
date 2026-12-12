@@ -12,8 +12,7 @@ class UserService
     public function __construct(
         private LoggerService $logger,
         private DatabaseService $database,
-    ) {
-    }
+    ) {}
 
     public function createUser(string $name, string $email): bool
     {

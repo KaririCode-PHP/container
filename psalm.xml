@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- KaririCode Specification 4.6 §29.1: Psalm at error level 1, no baseline. -->
+<psalm
+    errorLevel="1"
+    phpVersion="8.4"
+    findUnusedCode="false"
+    findUnusedBaselineEntry="false"
+    ensureOverrideAttribute="true"
+    resolveFromConfigFile="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config .kcode/vendor/vimeo/psalm/config.xsd"
+>
+    <projectFiles>
+        <directory name="src"/>
+    </projectFiles>
+    <issueHandlers>
+        <!-- The resolvers pass on values of any type (the container resolves mixed
+             by design), so collecting a resolved argument is a mixed assignment. -->
+        <MixedAssignment errorLevel="suppress"/>
+    </issueHandlers>
+</psalm>

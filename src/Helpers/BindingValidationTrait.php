@@ -35,7 +35,10 @@ trait BindingValidationTrait
     }
 
     /**
-     * @param Closure(mixed...): mixed $callable
+     * Only the declared parameter types are read, so any closure fits.
+     *
+     * @phpstan-param Closure(mixed...): mixed $callable
+     * @psalm-param Closure $callable
      */
     private function checkCallableParameters(Closure $callable): void
     {
