@@ -20,6 +20,8 @@ use KaririCode\Container\Exceptions\InstanceStoreException;
  *
  * The InstanceStore class is responsible for storing and retrieving instances in the dependency injection container.
  * It also manages aliases for abstracts.
+ *
+ * @api
  */
 final class InstanceStore implements InstanceStoreContract
 {

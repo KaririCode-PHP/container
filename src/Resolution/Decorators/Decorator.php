@@ -19,6 +19,8 @@ use KaririCode\Container\Contracts\Decorator as DecoratorContract;
  *
  * The Decorator abstract class provides a base implementation for decorators in the dependency injection container.
  * Decorators are used to wrap objects with additional functionality.
+ *
+ * @api
  */
 abstract class Decorator implements DecoratorContract
 {

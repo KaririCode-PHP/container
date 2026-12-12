@@ -18,6 +18,8 @@ namespace KaririCode\Container\Contracts;
  *
  * The BindingRegistry interface defines the contract for registering and retrieving bindings
  * between abstractions and concrete implementations in a dependency injection container.
+ *
+ * @api
  */
 interface BindingRegistry
 {

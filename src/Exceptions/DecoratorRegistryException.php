@@ -20,6 +20,8 @@ use KaririCode\Container\Contracts\Decorator;
  *
  * The DecoratorRegistryException class represents exceptions that occur during the registration
  * or application of decorators in the dependency injection container.
+ *
+ * @api
  */
 final class DecoratorRegistryException extends Exception
 {
