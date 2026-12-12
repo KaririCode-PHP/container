@@ -15,4 +15,10 @@ return [
 
     // ── No src/Contract here: nothing to exclude from static analysis ──
     'exclude_dirs' => [],
+
+    // ── Toolchain extras (installed into .kcode/vendor/) ───────
+    'tools' => [
+        'infection/infection' => '0.35.5',
+        'tomasvotruba/cognitive-complexity' => '1.2.0',
+    ],
 ];
