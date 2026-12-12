@@ -179,9 +179,7 @@ final class ContainerTest extends TestCase
 
 final class ReportService
 {
-    public function __construct(public readonly LoggerServiceContract $logger)
-    {
-    }
+    public function __construct(public readonly LoggerServiceContract $logger) {}
 }
 
 final class StaticTool
@@ -194,7 +192,5 @@ final class StaticTool
 
 final class UnionTypedService
 {
-    public function __construct(public readonly int|string $id = 7)
-    {
-    }
+    public function __construct(public readonly int|string $id = 7) {}
 }

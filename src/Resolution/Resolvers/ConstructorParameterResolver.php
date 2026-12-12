@@ -31,8 +31,7 @@ final class ConstructorParameterResolver
 
     public function __construct(
         private DependencyInjectionResolver $dependencyInjectionResolver,
-    ) {
-    }
+    ) {}
 
     /**
      * @param list<\ReflectionParameter> $constructorParams

@@ -33,9 +33,7 @@ final class MethodParameterResolver
 
     public function __construct(
         private DependencyInjectionResolver $dependencyInjectionResolver,
-    ) {
-
-    }
+    ) {}
 
     /**
      * Calls $callable with its parameters resolved: a value given by name, an

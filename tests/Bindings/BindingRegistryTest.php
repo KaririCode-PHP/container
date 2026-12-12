@@ -141,8 +141,7 @@ final class BindingRegistryTest extends TestCase
     {
         $this->expectException(BindingRegistryException::class);
 
-        $callable = function (NonInstantiableClass $param) {
-        };
+        $callable = function (NonInstantiableClass $param) {};
 
         // Tentamos fazer o bind com a função anônima
         $this->bindingRegistry->bind('example', $callable);

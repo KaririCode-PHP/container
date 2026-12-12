@@ -24,6 +24,8 @@ use KaririCode\Container\Helpers\ReflectionUtilsTrait;
  *
  * The DependencyInjectionResolver class is the main class responsible for resolving dependencies
  * in the dependency injection container.
+ *
+ * @api
  */
 class DependencyInjectionResolver implements DependencyInjectionResolverContract
 {

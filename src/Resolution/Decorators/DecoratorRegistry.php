@@ -22,6 +22,8 @@ use KaririCode\Container\Helpers\ClassValidatorTrait;
  *
  * The DecoratorRegistry class is responsible for managing decorators in the dependency injection container.
  * It allows registering and applying decorators to instances.
+ *
+ * @api
  */
 class DecoratorRegistry implements DecoratorRegistryContract
 {
