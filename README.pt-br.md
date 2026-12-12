@@ -61,12 +61,14 @@ $container = ContainerBuilder::create();
 Para registrar um binding entre um tipo abstrato e um concreto:
 
 ```php
+// illustrative — needs the setup of your application
 $container->bind(LoggerInterface::class, FileLogger::class);
 ```
 
 Para criar uma instância do tipo abstrato:
 
 ```php
+// illustrative — needs the setup of your application
 $logger = $container->make(LoggerInterface::class);
 ```
 
@@ -75,6 +77,7 @@ $logger = $container->make(LoggerInterface::class);
 Para registrar um singleton:
 
 ```php
+// illustrative — needs the setup of your application
 $container->singleton(Config::class);
 ```
 
@@ -83,6 +86,7 @@ $container->singleton(Config::class);
 Para armazenar uma instância diretamente:
 
 ```php
+// illustrative — a fragment of a larger file
 $container->instanceStore->instance(LoggerInterface::class, novo FileLogger());
 ```
 
@@ -91,6 +95,7 @@ $container->instanceStore->instance(LoggerInterface::class, novo FileLogger());
 Para registrar um decorador:
 
 ```php
+// illustrative — needs the setup of your application
 $container->decorate(ServiceD::class, LoggingDecorator::class);
 ```
 
@@ -107,6 +112,7 @@ $container->alias(LoggerInterface::class, 'logger');
 Para chamar métodos ou funções com injeção de dependência:
 
 ```php
+// illustrative — $calculator comes from your application or an earlier example
 $result = $container->call([$calculator, 'add'], ['a' => 5, 'b' => 3]);
 ```
 
@@ -115,6 +121,7 @@ $result = $container->call([$calculator, 'add'], ['a' => 5, 'b' => 3]);
 O contêiner também oferece métodos para obter bindings, singletons, instâncias e aliases:
 
 ```php
+// illustrative — needs the setup of your application
 $instances = $container->instanceStore->getInstances();
 $aliases = $container->instanceStore->getAliases();
 $bindings = $container->binding->getBindings();
