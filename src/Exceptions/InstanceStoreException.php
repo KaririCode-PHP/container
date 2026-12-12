@@ -20,6 +20,8 @@ use Exception;
  *
  * The InstanceStoreException class represents exceptions that occur during the storage
  * or retrieval of instances in the dependency injection container.
+ *
+ * @api
  */
 final class InstanceStoreException extends Exception
 {

@@ -20,6 +20,8 @@ use ReflectionException;
  *
  * The DependencyResolverException class represents exceptions that occur during the resolution
  * of dependencies in the dependency injection container.
+ *
+ * @api
  */
 final class DependencyInjectionResolverException extends Exception
 {

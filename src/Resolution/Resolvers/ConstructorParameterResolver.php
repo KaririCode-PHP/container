@@ -23,6 +23,8 @@ use KaririCode\Container\Helpers\ReflectionUtilsTrait;
  *
  * The ConstructorParameterResolver class is responsible for resolving constructor parameters
  * in the dependency injection container.
+ *
+ * @internal
  */
 final class ConstructorParameterResolver
 {

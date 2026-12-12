@@ -10,6 +10,9 @@ use ReflectionFunction;
 use ReflectionNamedType;
 use ReflectionParameter;
 
+/**
+ * @internal
+ */
 trait BindingValidationTrait
 {
     /**

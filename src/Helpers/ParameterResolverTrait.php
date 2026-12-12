@@ -17,6 +17,8 @@ namespace KaririCode\Container\Helpers;
  *
  * The ParameterResolverTrait provides utility methods for resolving parameters
  * in the dependency injection container.
+ *
+ * @internal
  */
 trait ParameterResolverTrait
 {

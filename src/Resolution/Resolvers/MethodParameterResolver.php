@@ -25,6 +25,8 @@ use ReflectionNamedType;
  *
  * The MethodParameterResolver class is responsible for resolving method parameters and callables
  * in the dependency injection container.
+ *
+ * @internal
  */
 final class MethodParameterResolver
 {

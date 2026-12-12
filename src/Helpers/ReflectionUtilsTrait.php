@@ -12,6 +12,9 @@ use ReflectionMethod;
 use ReflectionNamedType;
 use ReflectionType;
 
+/**
+ * @internal
+ */
 trait ReflectionUtilsTrait
 {
     /**

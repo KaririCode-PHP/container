@@ -19,6 +19,8 @@ use Exception;
  *
  * The BindingRegistryException class represents exceptions that occur during the registration
  * or retrieval of bindings in the dependency injection container.
+ *
+ * @api
  */
 final class BindingRegistryException extends Exception
 {

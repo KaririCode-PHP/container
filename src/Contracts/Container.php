@@ -18,6 +18,8 @@ namespace KaririCode\Container\Contracts;
  *
  * The Container interface defines the contract for the dependency injection container,
  * providing methods for binding abstractions, resolving dependencies, and managing decorators and aliases.
+ *
+ * @api
  */
 interface Container
 {
