@@ -61,12 +61,14 @@ $container = ContainerBuilder::create();
 To register a binding between an abstract type and a concrete implementation:
 
 ```php
+// illustrative — needs the setup of your application
 $container->bind(LoggerInterface::class, FileLogger::class);
 ```
 
 To create an instance of the abstract type:
 
 ```php
+// illustrative — needs the setup of your application
 $logger = $container->make(LoggerInterface::class);
 ```
 
@@ -75,6 +77,7 @@ $logger = $container->make(LoggerInterface::class);
 To register a singleton:
 
 ```php
+// illustrative — needs the setup of your application
 $container->singleton(Config::class);
 ```
 
@@ -83,6 +86,7 @@ $container->singleton(Config::class);
 To store an instance directly:
 
 ```php
+// illustrative — FileLogger is a class of your application
 $container->instanceStore->instance(LoggerInterface::class, new FileLogger());
 ```
 
@@ -91,6 +95,7 @@ $container->instanceStore->instance(LoggerInterface::class, new FileLogger());
 To register a decorator:
 
 ```php
+// illustrative — needs the setup of your application
 $container->decorate(ServiceD::class, LoggingDecorator::class);
 ```
 
@@ -107,6 +112,7 @@ $container->alias(LoggerInterface::class, 'logger');
 To call methods or functions with dependency injection:
 
 ```php
+// illustrative — $calculator comes from your application or an earlier example
 $result = $container->call([$calculator, 'add'], ['a' => 5, 'b' => 3]);
 ```
 
