@@ -17,6 +17,7 @@ Welcome to KaririCode Container, a component of the KaririCode Framework designe
 - [Installation](#installation)
 - [Usage](#usage)
 - [Limits](#limits)
+- [Conformance](#conformance)
 - [Compatibility](#compatibility)
 - [Development](#development)
 - [Security](#security)
@@ -134,6 +135,10 @@ $singletons = $container->binding->getSingletons();
 - Autowiring resolves parameters typed with one class or interface: union and intersection types, and scalars without a given value or a default, fail with `DependencyInjectionResolverException`.
 - It does not implement PSR-11: the package depends on nothing, and `psr/container` consumers need an adapter.
 - Every resolution uses reflection; there is no compiled container.
+
+## Conformance
+
+This revision declares KaririCode Specification 4.6.0, ARFA 1.3 level 1 and ASVS 5.0 level 1 (`composer.json`, `extra.kariricode`). Its quality record, measured on the CI run of the revision, is [QD-V460-COMPLIANCE](docs/quality/QD-V460-COMPLIANCE.md); the records of earlier versions stay in [docs/quality](docs/quality).
 
 ## Compatibility
 
