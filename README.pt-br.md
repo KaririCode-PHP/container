@@ -16,7 +16,11 @@ Bem-vindo ao KaririCode Container, um componente do KaririCode Framework para ge
 - [Requisitos](#requisitos)
 - [Instalação](#instalação)
 - [Uso](#uso)
+- [Limites](#limites)
+- [Conformidade](#conformidade)
+- [Compatibilidade](#compatibilidade)
 - [Desenvolvimento](#desenvolvimento)
+- [Documentação](#documentação)
 - [Segurança](#segurança)
 - [Contribuição](#contribuição)
 - [Licença](#licença)
@@ -128,6 +132,20 @@ $bindings = $container->binding->getBindings();
 $singletons = $container.binding->getSingletons();
 ```
 
+## Limites
+
+- O autowiring resolve parâmetros tipados com uma classe ou uma interface: tipos de união e de interseção, e escalares sem valor informado nem padrão, falham com `DependencyInjectionResolverException`.
+- Não implementa a PSR-11: o pacote não depende de nada, e quem consome `psr/container` precisa de um adaptador.
+- Toda resolução usa reflection; não há contêiner compilado.
+
+## Conformidade
+
+Esta revisão declara a KaririCode Specification 4.6.0, a ARFA 1.3 nível 1 e a ASVS 5.0 nível 1 (`composer.json`, `extra.kariricode`). O registro de qualidade, medido na execução de CI da revisão, é o [QD-V460-COMPLIANCE](docs/quality/QD-V460-COMPLIANCE.md).
+
+## Compatibilidade
+
+Os 11 tipos públicos marcados com `@api` estão cobertos: dentro de uma versão major, uma release não remove nem renomeia um tipo, um método público, uma propriedade pública, uma constante ou um caso de enum, e não muda uma assinatura de um jeito que quebre quem a chama (KaririCode Specification 4.6 §32.3). Os 6 tipos marcados com `@internal` são implementação: outros pacotes não os usam, e eles podem mudar em qualquer release. Textos de mensagem, desempenho e formatos de cache ou serializados não fazem parte da promessa.
+
 ## Desenvolvimento
 
 Este pacote não mantém ferramentas de QA no `require-dev`. O [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`) instala PHPUnit, PHPStan, Psalm, PHP-CS-Fixer e Rector em `.kcode/` (ignorado pelo git) na primeira vez que um comando precisa deles.
@@ -153,6 +171,10 @@ kcode quality --docker    # o mesmo gate dentro do container PHP do kcode
 ```
 
 Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo); rode `kcode init` depois de editá-lo. `kcode clean --all` remove `.kcode/`.
+
+## Documentação
+
+- [QD-V460-COMPLIANCE: kariricode/container](docs/quality/QD-V460-COMPLIANCE.md): os gates da Specification 4.6.0, medidos no CI.
 
 ## Segurança
 
