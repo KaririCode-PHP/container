@@ -197,4 +197,4 @@ Dúvidas e relatos de bugs vão para as
 
 ## Licença
 
-[MIT](LICENSE) © Kariri PHP Framework
+[MIT](https://github.com/KaririCode-PHP/devkit/blob/main/LICENSE) © Walmir Silva / KaririCode Framework
